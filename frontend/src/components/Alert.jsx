@@ -1,7 +1,7 @@
 const STYLES = {
-  error: 'border-rose-400/30 bg-rose-500/10 text-rose-100',
-  success: 'border-emerald-400/30 bg-emerald-500/10 text-emerald-100',
-  info: 'border-sky-400/30 bg-sky-500/10 text-sky-100',
+  error: 'border-red-200 border-l-red-500 bg-red-50 text-red-800',
+  success: 'border-emerald-200 border-l-emerald-500 bg-emerald-50 text-emerald-800',
+  info: 'border-sky-200 border-l-sky-500 bg-sky-50 text-sky-800',
 };
 
 export default function Alert({ type = 'info', children, className = '' }) {
@@ -11,7 +11,7 @@ export default function Alert({ type = 'info', children, className = '' }) {
 
   return (
     <div
-      className={`rounded-xl border px-4 py-3 text-sm ${STYLES[type]} ${className}`}
+      className={`rounded-md border border-l-4 px-4 py-3 text-sm ${STYLES[type]} ${className}`}
       role={type === 'error' ? 'alert' : 'status'}
     >
       {children}

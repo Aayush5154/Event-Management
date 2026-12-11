@@ -1,17 +1,15 @@
 const VARIANTS = {
-  primary:
-    'bg-gold-400 text-ink-950 hover:bg-gold-300 disabled:bg-gold-400/40 disabled:text-ink-950/60',
+  primary: 'bg-ink text-paper hover:bg-ink/90 disabled:bg-ink/40',
   secondary:
-    'border border-white/15 bg-white/5 text-slate-100 hover:border-white/30 hover:bg-white/10 disabled:opacity-50',
-  danger:
-    'border border-rose-400/30 bg-rose-500/10 text-rose-200 hover:bg-rose-500/20 disabled:opacity-50',
-  ghost: 'text-slate-300 hover:bg-white/5 hover:text-white disabled:opacity-50',
+    'border border-line bg-surface text-ink-soft hover:border-ink/25 hover:bg-paper disabled:opacity-50',
+  danger: 'border border-red-200 bg-red-50 text-red-800 hover:bg-red-100 disabled:opacity-50',
+  ghost: 'text-ink-soft hover:bg-paper hover:text-ink disabled:opacity-50',
 };
 
 const SIZES = {
-  sm: 'px-3 py-1.5 text-sm',
+  sm: 'px-3 py-1.5 text-xs',
   md: 'px-4 py-2.5 text-sm',
-  lg: 'px-5 py-3 text-base',
+  lg: 'px-5 py-3 text-sm',
 };
 
 export default function Button({
@@ -27,7 +25,7 @@ export default function Button({
   return (
     <button
       type={type}
-      className={`inline-flex items-center justify-center gap-2 rounded-xl font-semibold transition disabled:cursor-not-allowed ${VARIANTS[variant]} ${SIZES[size]} ${className}`}
+      className={`inline-flex items-center justify-center gap-2 rounded-md font-semibold tracking-wide transition disabled:cursor-not-allowed ${VARIANTS[variant]} ${SIZES[size]} ${className}`}
       disabled={disabled || loading}
       {...props}
     >

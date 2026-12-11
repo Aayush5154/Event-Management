@@ -17,9 +17,8 @@ export function formatDate(value) {
   }
 
   return date.toLocaleDateString('en-IN', {
-    weekday: 'short',
     day: 'numeric',
-    month: 'short',
+    month: 'long',
     year: 'numeric',
   });
 }
@@ -33,7 +32,7 @@ export function formatDateTime(value) {
 
   return date.toLocaleString('en-IN', {
     day: 'numeric',
-    month: 'short',
+    month: 'long',
     year: 'numeric',
     hour: 'numeric',
     minute: '2-digit',

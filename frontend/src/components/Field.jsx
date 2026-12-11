@@ -1,13 +1,21 @@
-let fieldCounter = 0;
+import { useId } from 'react';
 
-function useFieldId(id, label) {
-  // Stable ids so the label always points at its control.
+/**
+ * Builds a stable id for a control. React's useId is stable across renders,
+ * unlike a module-level counter, so labels keep pointing at the same input.
+ */
+function resolveFieldId(id, label, generatedId) {
   if (id) {
     return id;
   }
 
-  fieldCounter += 1;
-  return `${label.toLowerCase().replace(/[^a-z0-9]+/g, '-')}-${fieldCounter}`;
+  const prefix = label
+    .toLowerCase()
+    .replace(/[^a-z0-9]+/g, '-')
+    .replace(/^-|-$/g, '');
+  const suffix = generatedId.replace(/[^a-zA-Z0-9_-]/g, '');
+
+  return `${prefix || 'field'}-${suffix}`;
 }
 
 /**
@@ -15,7 +23,7 @@ function useFieldId(id, label) {
  * The error is linked with aria-describedby, so screen readers announce it.
  */
 export default function Field({ label, id, error, hint, className = '', ...inputProps }) {
-  const fieldId = useFieldId(id, label);
+  const fieldId = resolveFieldId(id, label, useId());
   const errorId = `${fieldId}-error`;
 
   return (
@@ -30,7 +38,7 @@ export default function Field({ label, id, error, hint, className = '', ...input
         aria-describedby={error ? errorId : undefined}
         {...inputProps}
       />
-      {hint && !error ? <p className="mt-1.5 text-xs text-slate-500">{hint}</p> : null}
+      {hint && !error ? <p className="mt-1.5 text-xs text-muted">{hint}</p> : null}
       {error ? (
         <p id={errorId} className="field-error" role="alert">
           {error}
@@ -42,7 +50,7 @@ export default function Field({ label, id, error, hint, className = '', ...input
 
 /** Same look as Field, but for a fixed list of choices. */
 export function SelectField({ label, id, error, options = [], className = '', ...selectProps }) {
-  const fieldId = useFieldId(id, label);
+  const fieldId = resolveFieldId(id, label, useId());
   const errorId = `${fieldId}-error`;
 
   return (
