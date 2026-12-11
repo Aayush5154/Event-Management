@@ -7,6 +7,7 @@ import PageLoader from '../components/PageLoader.jsx';
 import { useAuth } from '../hooks/useAuth.js';
 import { bookingsApi, eventsApi, getErrorMessage } from '../services/api.js';
 import { formatCurrency, formatDateTime, hasStarted } from '../utils/format.js';
+import { eventImage } from '../utils/images.js';
 
 export default function EventDetails() {
   const { id } = useParams();
@@ -46,7 +47,7 @@ export default function EventDetails() {
     return (
       <div className="space-y-4">
         <Alert type="error">{loadError}</Alert>
-        <Link to="/events" className="text-sm font-semibold text-gold-300 hover:text-gold-400">
+        <Link to="/events" className="text-sm font-semibold text-brass hover:text-brass-dark">
           ← Back to events
         </Link>
       </div>
@@ -94,42 +95,81 @@ export default function EventDetails() {
 
   return (
     <div className="space-y-6">
-      <Link to="/events" className="text-sm font-semibold text-gold-300 hover:text-gold-400">
+      <Link to="/events" className="text-sm font-semibold text-brass hover:text-brass-dark">
         ← Back to events
       </Link>
 
-      <div className="grid gap-6 lg:grid-cols-[1.4fr_1fr]">
-        <article className="card overflow-hidden">
-          <div className="bg-gradient-to-br from-gold-400/20 via-white/5 to-transparent p-6 sm:p-8">
-            <span className="rounded-full border border-white/15 bg-black/25 px-3 py-1 text-[11px] font-semibold uppercase tracking-wider text-slate-200">
-              {event.category}
-            </span>
-            <h1 className="mt-4 font-display text-3xl text-white sm:text-4xl">{event.name}</h1>
-            <p className="mt-2 text-slate-300">{event.venue}</p>
-          </div>
+      <div className="grid gap-8 lg:grid-cols-[1.5fr_1fr] lg:items-start">
+        <article className="space-y-8">
+          <figure className="overflow-hidden rounded-xl border border-line bg-[#e9e4d8]">
+            <img
+              src={eventImage(event)}
+              alt=""
+              className="aspect-[16/9] w-full object-cover"
+            />
+          </figure>
 
-          <dl className="grid gap-4 border-t border-white/10 p-6 sm:grid-cols-2">
-            <div>
-              <dt className="text-xs uppercase tracking-wide text-slate-500">Date and time</dt>
-              <dd className="mt-1 font-medium text-slate-100">{formatDateTime(event.dateTime)}</dd>
+          <header>
+            <div className="flex flex-wrap items-center gap-3">
+              <span className="eyebrow">{event.category}</span>
+              <span aria-hidden="true" className="h-px w-8 bg-line" />
+              <span className="text-xs text-muted">Ref. {event.eventCode}</span>
             </div>
-            <div>
-              <dt className="text-xs uppercase tracking-wide text-slate-500">Price per ticket</dt>
-              <dd className="mt-1 font-medium text-slate-100">{formatCurrency(event.ticketPrice)}</dd>
+            <h1 className="mt-3 font-display text-4xl leading-tight text-ink sm:text-5xl">
+              {event.name}
+            </h1>
+            <p className="mt-2 text-base text-muted">{event.venue}</p>
+          </header>
+
+          <dl className="grid gap-px overflow-hidden rounded-xl border border-line bg-line sm:grid-cols-2">
+            <div className="bg-surface p-5">
+              <dt className="meta-label">Date and time</dt>
+              <dd className="mt-1.5 text-[15px] font-medium text-ink">
+                {formatDateTime(event.dateTime)}
+              </dd>
             </div>
-            <div>
-              <dt className="text-xs uppercase tracking-wide text-slate-500">Seats available</dt>
-              <dd className="mt-1 font-medium text-slate-100">{event.seatsAvailable}</dd>
+            <div className="bg-surface p-5">
+              <dt className="meta-label">Price per ticket</dt>
+              <dd className="mt-1.5 text-[15px] font-medium text-ink">
+                {formatCurrency(event.ticketPrice)}
+              </dd>
             </div>
-            <div>
-              <dt className="text-xs uppercase tracking-wide text-slate-500">Event code</dt>
-              <dd className="mt-1 font-medium text-slate-100">{event.eventCode}</dd>
+            <div className="bg-surface p-5">
+              <dt className="meta-label">Seats available</dt>
+              <dd className="mt-1.5 text-[15px] font-medium text-ink">{event.seatsAvailable}</dd>
+            </div>
+            <div className="bg-surface p-5">
+              <dt className="meta-label">Category</dt>
+              <dd className="mt-1.5 text-[15px] font-medium capitalize text-ink">{event.category}</dd>
             </div>
           </dl>
+
+          <section className="card p-6">
+            <h2 className="font-display text-2xl text-ink">Booking information</h2>
+            <ul className="mt-4 space-y-3 text-sm leading-6 text-ink-soft">
+              <li className="flex gap-3">
+                <span aria-hidden="true" className="mt-2 h-1 w-1 shrink-0 rounded-full bg-brass" />
+                Seats are allocated from live availability, so the number shown is the number left.
+              </li>
+              <li className="flex gap-3">
+                <span aria-hidden="true" className="mt-2 h-1 w-1 shrink-0 rounded-full bg-brass" />
+                The total is calculated and recorded when the booking is confirmed.
+              </li>
+              <li className="flex gap-3">
+                <span aria-hidden="true" className="mt-2 h-1 w-1 shrink-0 rounded-full bg-brass" />
+                A confirmed booking can be cancelled from My bookings until the event begins.
+              </li>
+            </ul>
+          </section>
         </article>
 
-        <aside className="card h-fit p-6">
-          <h2 className="font-display text-2xl text-white">Book tickets</h2>
+        <aside className="card h-fit p-6 lg:sticky lg:top-24">
+          <div className="flex items-baseline justify-between gap-4 border-b border-line pb-4">
+            <h2 className="font-display text-2xl text-ink">Book tickets</h2>
+            <p className="text-sm text-muted">
+              <span className="font-semibold text-ink">{formatCurrency(event.ticketPrice)}</span> / seat
+            </p>
+          </div>
 
           {started ? (
             <Alert type="error" className="mt-4">
@@ -144,12 +184,14 @@ export default function EventDetails() {
           ) : null}
 
           {!isAuthenticated ? (
-            <div className="mt-4 space-y-3">
-              <p className="text-sm text-slate-400">Sign in to choose your seats.</p>
+            <div className="mt-5 space-y-4">
+              <p className="text-sm leading-6 text-muted">
+                Sign in to choose your seats. Your bookings and tickets are kept in one place.
+              </p>
               <Link
                 to="/login"
                 state={{ from: `/events/${event.id}` }}
-                className="inline-flex w-full items-center justify-center rounded-xl bg-gold-400 px-4 py-2.5 text-sm font-semibold text-ink-950 hover:bg-gold-300"
+                className="inline-flex w-full items-center justify-center rounded-md bg-ink px-4 py-2.5 text-sm font-semibold text-paper transition hover:bg-ink/90"
               >
                 Sign in to book
               </Link>
@@ -157,7 +199,7 @@ export default function EventDetails() {
           ) : null}
 
           {isAuthenticated && !started && !soldOut ? (
-            <form onSubmit={handleBook} noValidate className="mt-4 space-y-4">
+            <form onSubmit={handleBook} noValidate className="mt-5 space-y-4">
               <Alert type="error">{bookingError}</Alert>
               <Alert type="success">
                 {confirmation
@@ -182,19 +224,25 @@ export default function EventDetails() {
                   value={quantity}
                   onChange={(inputEvent) => setQuantity(inputEvent.target.value)}
                 />
-                <p className="mt-1.5 text-xs text-slate-500">
+                <p className="mt-1.5 text-xs text-muted">
                   Whole numbers only, up to {event.seatsAvailable}.
                 </p>
               </div>
 
-              <div className="flex items-center justify-between rounded-xl border border-white/10 bg-white/5 px-4 py-3">
-                <span className="text-sm text-slate-300">Estimated total</span>
-                <span className="font-semibold text-white">
-                  {formatCurrency(Number.isFinite(tickets) && tickets > 0 ? tickets * event.ticketPrice : 0)}
-                </span>
-              </div>
-              <p className="text-xs text-slate-500">
-                The server calculates the final amount when the booking is saved.
+              <dl className="space-y-2 rounded-md border border-line bg-paper/70 px-4 py-3 text-sm">
+                <div className="flex items-center justify-between">
+                  <dt className="text-muted">Seats remaining</dt>
+                  <dd className="font-medium text-ink">{event.seatsAvailable}</dd>
+                </div>
+                <div className="flex items-center justify-between border-t border-line pt-2">
+                  <dt className="text-ink-soft">Estimated total</dt>
+                  <dd className="font-semibold text-ink">
+                    {formatCurrency(Number.isFinite(tickets) && tickets > 0 ? tickets * event.ticketPrice : 0)}
+                  </dd>
+                </div>
+              </dl>
+              <p className="text-xs leading-5 text-muted">
+                The server confirms the final amount when the booking is saved.
               </p>
 
               <Button type="submit" size="lg" className="w-full" loading={submitting} disabled={!ticketsValid}>

@@ -59,6 +59,39 @@ describe('Upcoming events page', () => {
     expect(eventsApi.list).toHaveBeenCalledWith({ page: 1, limit: 9 });
   });
 
+  it('shows an enabled Book button for an available event', async () => {
+    eventsApi.list.mockResolvedValue({
+      events: [makeEvent()],
+      pagination: { page: 1, limit: 9, total: 1, totalPages: 1 },
+    });
+
+    renderWithProviders(<Events />);
+
+    expect(await screen.findByRole('button', { name: 'Book' })).toBeEnabled();
+  });
+
+  it('disables the Book button when the event is sold out', async () => {
+    eventsApi.list.mockResolvedValue({
+      events: [makeEvent({ seatsAvailable: 0 })],
+      pagination: { page: 1, limit: 9, total: 1, totalPages: 1 },
+    });
+
+    renderWithProviders(<Events />);
+
+    expect(await screen.findByRole('button', { name: 'Sold out' })).toBeDisabled();
+  });
+
+  it('disables the Book button when the event has already started', async () => {
+    eventsApi.list.mockResolvedValue({
+      events: [makeEvent({ dateTime: pastDate(1) })],
+      pagination: { page: 1, limit: 9, total: 1, totalPages: 1 },
+    });
+
+    renderWithProviders(<Events />);
+
+    expect(await screen.findByRole('button', { name: 'Started' })).toBeDisabled();
+  });
+
   it('shows a loading state while the request runs', () => {
     eventsApi.list.mockReturnValue(new Promise(() => {}));
 

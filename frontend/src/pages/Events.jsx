@@ -8,6 +8,7 @@ import Field, { SelectField } from '../components/Field.jsx';
 import PageLoader from '../components/PageLoader.jsx';
 import { CATEGORIES } from '../constants.js';
 import { eventsApi, getErrorMessage } from '../services/api.js';
+import { HERO_IMAGE } from '../utils/images.js';
 
 const EMPTY_FILTERS = {
   name: '',
@@ -104,25 +105,62 @@ export default function Events() {
   const totalPages = pagination?.totalPages || 0;
 
   return (
-    <div className="space-y-8">
-      <header className="flex flex-col gap-3 sm:flex-row sm:items-end sm:justify-between">
+    <div className="space-y-10">
+      <section className="grid items-center gap-8 lg:grid-cols-[1.05fr_0.95fr]">
         <div>
-          <p className="text-xs font-semibold uppercase tracking-[0.2em] text-gold-300">
-            Discover
+          <p className="eyebrow">Season programme</p>
+          <h1 className="mt-2 font-display text-4xl leading-tight text-ink sm:text-5xl">
+            Upcoming events
+          </h1>
+          <p className="mt-4 max-w-md text-[15px] leading-7 text-muted">
+            Browse the season, compare venues and reserve your seats. Every booking is confirmed
+            against live availability.
           </p>
-          <h1 className="mt-1 font-display text-3xl text-white sm:text-4xl">Upcoming events</h1>
-          <p className="mt-2 max-w-xl text-sm text-slate-400">
-            Find a show, pick your seats and book in a few clicks.
-          </p>
-        </div>
-        {!loading && pagination ? (
-          <p className="text-sm text-slate-400">
-            {pagination.total} {pagination.total === 1 ? 'event' : 'events'} found
-          </p>
-        ) : null}
-      </header>
 
-      <form onSubmit={handleSearch} className="card space-y-4 p-5">
+          <dl className="mt-8 grid max-w-md grid-cols-3 gap-4 border-t border-line pt-5">
+            <div>
+              <dt className="meta-label">Events</dt>
+              <dd className="mt-1 font-display text-xl text-ink">
+                {pagination ? pagination.total : '—'}
+              </dd>
+            </div>
+            <div>
+              <dt className="meta-label">Venues</dt>
+              <dd className="mt-1 font-display text-xl text-ink">Verified</dd>
+            </div>
+            <div>
+              <dt className="meta-label">Booking</dt>
+              <dd className="mt-1 font-display text-xl text-ink">Secured</dd>
+            </div>
+          </dl>
+        </div>
+
+        <figure className="relative overflow-hidden rounded-xl border border-line bg-[#e9e4d8]">
+          <img
+            src={HERO_IMAGE}
+            alt="Audience seated in a grand, ornate theatre"
+            className="aspect-[4/3] w-full object-cover"
+          />
+          <div className="absolute inset-0 bg-gradient-to-t from-ink/55 via-transparent to-transparent" />
+          <figcaption className="absolute bottom-4 left-4 right-4 flex items-end justify-between gap-4 text-white">
+            <span className="font-display text-lg leading-snug">The season at a glance</span>
+            <span className="text-[10px] font-semibold uppercase tracking-[0.2em] text-white/80">
+              Season 2027
+            </span>
+          </figcaption>
+        </figure>
+      </section>
+
+      <form onSubmit={handleSearch} className="card space-y-5 p-5 sm:p-6">
+        <div className="flex flex-wrap items-baseline justify-between gap-2 border-b border-line pb-4">
+          <h2 className="font-display text-xl text-ink">Search the programme</h2>
+          {!loading && pagination ? (
+            <p className="text-xs text-muted">
+              {pagination.total} {pagination.total === 1 ? 'event' : 'events'} found
+            </p>
+          ) : null}
+        </div>
+
         <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
           <Field
             label="Search by name"
@@ -180,7 +218,7 @@ export default function Events() {
           />
         </div>
 
-        <div className="flex flex-wrap gap-2">
+        <div className="flex flex-wrap items-center gap-3 border-t border-line pt-4">
           <Button type="submit">Search events</Button>
           <Button type="button" variant="secondary" onClick={handleClear}>
             Clear filters
@@ -223,14 +261,14 @@ export default function Events() {
 
       {!loading && events.length > 0 ? (
         <>
-          <div className="grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
+          <div className="grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
             {events.map((event) => (
               <EventCard key={event.id} event={event} />
             ))}
           </div>
 
           {totalPages > 1 ? (
-            <div className="flex items-center justify-center gap-3">
+            <div className="flex items-center justify-center gap-4">
               <Button
                 variant="secondary"
                 size="sm"
@@ -239,7 +277,7 @@ export default function Events() {
               >
                 Previous
               </Button>
-              <span className="text-sm text-slate-400">
+              <span className="text-xs uppercase tracking-[0.14em] text-muted">
                 Page {pagination.page} of {totalPages}
               </span>
               <Button
