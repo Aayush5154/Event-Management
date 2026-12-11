@@ -9,6 +9,7 @@ import PageLoader from '../components/PageLoader.jsx';
 import { CATEGORIES } from '../constants.js';
 import { eventsApi, getErrorMessage } from '../services/api.js';
 import { formatCurrency, formatDateTime, toDateTimeInput } from '../utils/format.js';
+import { eventImage } from '../utils/images.js';
 
 const EMPTY_FORM = {
   name: '',
@@ -227,22 +228,49 @@ export default function AdminDashboard() {
     }
   }
 
+  const totalSeats = events.reduce((sum, event) => sum + event.seatsAvailable, 0);
+  const categories = new Set(events.map((event) => event.category)).size;
+
   return (
     <div className="space-y-8">
-      <header>
-        <p className="text-xs font-semibold uppercase tracking-[0.2em] text-gold-300">Admin</p>
-        <h1 className="mt-1 font-display text-3xl text-white sm:text-4xl">Admin dashboard</h1>
-        <p className="mt-2 text-sm text-slate-400">
-          Create events, change their details, add seats or remove them.
-        </p>
+      <header className="flex flex-col gap-4 border-b border-line pb-6 sm:flex-row sm:items-end sm:justify-between">
+        <div>
+          <p className="eyebrow">Administration</p>
+          <h1 className="mt-2 font-display text-4xl text-ink sm:text-5xl">Admin dashboard</h1>
+          <p className="mt-3 max-w-xl text-sm leading-6 text-muted">
+            Publish events, revise their details, add seats or withdraw them from the programme.
+          </p>
+        </div>
+        <Button variant="secondary" size="sm" onClick={loadEvents}>
+          Refresh
+        </Button>
       </header>
 
       <Alert type="error">{error}</Alert>
       <Alert type="success">{notice}</Alert>
 
-      <section className="card p-6">
-        <h2 className="font-display text-2xl text-white">Create an event</h2>
-        <form onSubmit={handleCreate} noValidate className="mt-4 grid gap-4 sm:grid-cols-2">
+      <section className="grid gap-4 sm:grid-cols-3">
+        <div className="card p-5">
+          <p className="meta-label">Published events</p>
+          <p className="mt-2 font-display text-3xl text-ink">{loading ? '—' : events.length}</p>
+        </div>
+        <div className="card p-5">
+          <p className="meta-label">Seats available</p>
+          <p className="mt-2 font-display text-3xl text-ink">{loading ? '—' : totalSeats}</p>
+        </div>
+        <div className="card p-5">
+          <p className="meta-label">Categories</p>
+          <p className="mt-2 font-display text-3xl text-ink">{loading ? '—' : categories}</p>
+        </div>
+      </section>
+
+      <section className="card p-5 sm:p-7">
+        <div className="flex flex-wrap items-baseline justify-between gap-2 border-b border-line pb-4">
+          <h2 className="font-display text-2xl text-ink">Create an event</h2>
+          <p className="text-xs text-muted">All fields are required.</p>
+        </div>
+
+        <form onSubmit={handleCreate} noValidate className="mt-5 grid gap-4 sm:grid-cols-2">
           <Field
             label="Name"
             name="name"
@@ -281,28 +309,30 @@ export default function AdminDashboard() {
             onChange={(event) => updateForm('dateTime', event.target.value)}
             error={formErrors.dateTime}
           />
-          <Field
-            label="Ticket price"
-            type="number"
-            min="0"
-            step="1"
-            name="ticketPrice"
-            value={form.ticketPrice}
-            onChange={(event) => updateForm('ticketPrice', event.target.value)}
-            error={formErrors.ticketPrice}
-          />
-          <Field
-            label="Seats available"
-            type="number"
-            min="0"
-            step="1"
-            name="seatsAvailable"
-            value={form.seatsAvailable}
-            onChange={(event) => updateForm('seatsAvailable', event.target.value)}
-            error={formErrors.seatsAvailable}
-          />
-          <div className="flex items-end">
-            <Button type="submit" loading={creating} className="w-full sm:w-auto">
+          <div className="grid grid-cols-2 gap-4">
+            <Field
+              label="Ticket price"
+              type="number"
+              min="0"
+              step="1"
+              name="ticketPrice"
+              value={form.ticketPrice}
+              onChange={(event) => updateForm('ticketPrice', event.target.value)}
+              error={formErrors.ticketPrice}
+            />
+            <Field
+              label="Seats available"
+              type="number"
+              min="0"
+              step="1"
+              name="seatsAvailable"
+              value={form.seatsAvailable}
+              onChange={(event) => updateForm('seatsAvailable', event.target.value)}
+              error={formErrors.seatsAvailable}
+            />
+          </div>
+          <div className="flex items-end sm:col-span-2">
+            <Button type="submit" loading={creating}>
               Create event
             </Button>
           </div>
@@ -310,11 +340,11 @@ export default function AdminDashboard() {
       </section>
 
       <section className="space-y-4">
-        <div className="flex items-center justify-between gap-3">
-          <h2 className="font-display text-2xl text-white">Manage events</h2>
-          <Button variant="secondary" size="sm" onClick={loadEvents}>
-            Refresh
-          </Button>
+        <div className="flex items-center justify-between gap-3 border-b border-line pb-4">
+          <h2 className="font-display text-2xl text-ink">Manage events</h2>
+          <span className="text-xs uppercase tracking-[0.14em] text-muted">
+            {events.length} listed
+          </span>
         </div>
 
         {loading ? <PageLoader label="Loading events…" /> : null}
@@ -329,48 +359,56 @@ export default function AdminDashboard() {
         {!loading && events.length > 0 ? (
           <ul className="space-y-3">
             {events.map((event) => (
-              <li
-                key={event.id}
-                className="card flex flex-col gap-4 p-5 sm:flex-row sm:items-center sm:justify-between"
-              >
-                <div className="min-w-0">
-                  <div className="flex flex-wrap items-center gap-2">
-                    <h3 className="font-display text-lg text-white">{event.name}</h3>
-                    <span className="rounded-full border border-white/15 px-2 py-0.5 text-[11px] font-semibold uppercase tracking-wide text-slate-300">
-                      {event.category}
-                    </span>
+              <li key={event.id} className="card overflow-hidden">
+                <div className="flex flex-col gap-4 p-4 sm:flex-row sm:items-center sm:p-5">
+                  <div className="hidden h-16 w-24 shrink-0 overflow-hidden rounded-md bg-[#e9e4d8] sm:block">
+                    <img
+                      src={eventImage(event)}
+                      alt=""
+                      loading="lazy"
+                      className="h-full w-full object-cover"
+                    />
                   </div>
-                  <p className="text-sm text-slate-400">
-                    {event.eventCode} · {event.venue} · {formatDateTime(event.dateTime)}
-                  </p>
-                  <p className="mt-1 text-sm text-slate-300">
-                    {formatCurrency(event.ticketPrice)} · {event.seatsAvailable} seats available
-                  </p>
-                </div>
 
-                <div className="flex flex-wrap gap-2">
-                  <Button variant="secondary" size="sm" onClick={() => openEdit(event)}>
-                    Edit
-                  </Button>
-                  <Button
-                    variant="secondary"
-                    size="sm"
-                    onClick={() => {
-                      setSeatsFor(event);
-                      setSeatsValue('10');
-                      setSeatsError('');
-                    }}
-                  >
-                    Add seats
-                  </Button>
-                  <Button
-                    variant="danger"
-                    size="sm"
-                    loading={deletingId === event.id}
-                    onClick={() => handleDelete(event)}
-                  >
-                    Delete
-                  </Button>
+                  <div className="min-w-0 flex-1">
+                    <div className="flex flex-wrap items-center gap-2">
+                      <h3 className="font-display text-xl text-ink">{event.name}</h3>
+                      <span className="rounded-sm border border-line bg-paper px-2 py-0.5 text-[10px] font-semibold uppercase tracking-[0.14em] text-ink-soft">
+                        {event.category}
+                      </span>
+                    </div>
+                    <p className="mt-1 text-sm text-muted">
+                      {event.eventCode} · {event.venue} · {formatDateTime(event.dateTime)}
+                    </p>
+                    <p className="mt-1 text-sm text-ink-soft">
+                      {formatCurrency(event.ticketPrice)} · {event.seatsAvailable} seats available
+                    </p>
+                  </div>
+
+                  <div className="flex flex-wrap gap-2">
+                    <Button variant="secondary" size="sm" onClick={() => openEdit(event)}>
+                      Edit
+                    </Button>
+                    <Button
+                      variant="secondary"
+                      size="sm"
+                      onClick={() => {
+                        setSeatsFor(event);
+                        setSeatsValue('10');
+                        setSeatsError('');
+                      }}
+                    >
+                      Add seats
+                    </Button>
+                    <Button
+                      variant="danger"
+                      size="sm"
+                      loading={deletingId === event.id}
+                      onClick={() => handleDelete(event)}
+                    >
+                      Delete
+                    </Button>
+                  </div>
                 </div>
               </li>
             ))}
@@ -463,9 +501,9 @@ export default function AdminDashboard() {
 
       {seatsFor ? (
         <Modal title="Add seats" onClose={() => setSeatsFor(null)}>
-          <p className="text-sm text-slate-400">
-            Add seats to <span className="font-semibold text-slate-200">{seatsFor.name}</span>. It
-            currently has {seatsFor.seatsAvailable} seats available.
+          <p className="text-sm leading-6 text-muted">
+            Add seats to <span className="font-semibold text-ink">{seatsFor.name}</span>. It currently
+            has {seatsFor.seatsAvailable} seats available.
           </p>
           <form onSubmit={handleAddSeats} noValidate className="mt-4 space-y-4">
             <Field
