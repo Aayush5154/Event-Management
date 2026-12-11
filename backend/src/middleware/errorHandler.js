@@ -18,11 +18,12 @@ function errorHandler(err, req, res, next) {
     details = Object.values(err.errors).map((item) => item.message);
   }
 
-  // A duplicate key means a unique field (for example an event code) is taken.
+  // A duplicate key means a unique field (for example an email) is taken.
   if (err.code === 11000) {
     statusCode = 409;
     const field = Object.keys(err.keyValue || {})[0] || 'field';
-    message = `An event with this ${field} already exists`;
+    const label = field === 'email' ? 'Email' : `A record with this ${field}`;
+    message = `${label} already exists`;
   }
 
   // An invalid ObjectId is a malformed request.
