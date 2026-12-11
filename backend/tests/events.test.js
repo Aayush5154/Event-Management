@@ -1,6 +1,7 @@
 const request = require('supertest');
 
 const app = require('../src/app');
+const Booking = require('../src/models/Booking');
 const Event = require('../src/models/Event');
 const User = require('../src/models/User');
 const { signToken } = require('../src/utils/jwt');
@@ -401,6 +402,24 @@ describe('DELETE /api/events/:id', () => {
 
     expect(response.status).toBe(403);
     await expect(Event.countDocuments()).resolves.toBe(1);
+  });
+
+  it('refuses to delete an event that still has a confirmed booking', async () => {
+    const event = await seedEvent();
+    await Booking.create({
+      user: normalUser.id,
+      event: event.id,
+      tickets: 1,
+      totalPrice: event.ticketPrice,
+    });
+
+    const response = await request(app)
+      .delete(`/api/events/${event.id}`)
+      .set('Authorization', `Bearer ${adminToken}`);
+
+    expect(response.status).toBe(409);
+    expect(response.body.error.message).toMatch(/confirmed bookings/i);
+    expect(await Event.findById(event.id)).not.toBeNull();
   });
 
   it('returns 404 for a missing event and 400 for a bad id', async () => {

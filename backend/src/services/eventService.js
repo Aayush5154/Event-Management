@@ -1,3 +1,4 @@
+const Booking = require('../models/Booking');
 const Event = require('../models/Event');
 const AppError = require('../utils/AppError');
 
@@ -121,12 +122,12 @@ async function findEventOrFail(id) {
   return event;
 }
 
-/** Updates only the fields that were sent. */
 /** Returns one event, whatever its date. The details page refreshes with this. */
 async function getEvent(id) {
   return findEventOrFail(id);
 }
 
+/** Updates only the fields that were sent. */
 async function updateEvent(id, values) {
   const event = await findEventOrFail(id);
 
@@ -145,16 +146,23 @@ async function updateEvent(id, values) {
 
 /**
  * Deletes an event.
- * Bookings do not exist yet in this stage. When they do, this is the place to
- * refuse deletion of an event that still has bookings.
+ * An event with confirmed bookings is kept, because deleting it would leave
+ * those bookings without the event they belong to.
  */
 async function deleteEvent(id) {
-  const event = await Event.findByIdAndDelete(id);
+  const event = await Event.findById(id);
 
   if (!event) {
     throw new AppError('Event not found', 404);
   }
 
+  const confirmedBookings = await Booking.countDocuments({ event: event.id, status: 'confirmed' });
+
+  if (confirmedBookings > 0) {
+    throw new AppError('This event has confirmed bookings and cannot be deleted', 409);
+  }
+
+  await event.deleteOne();
   return event;
 }
 

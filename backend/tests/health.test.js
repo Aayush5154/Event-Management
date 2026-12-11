@@ -23,3 +23,15 @@ describe('Unknown route', () => {
     expect(typeof response.body.error.message).toBe('string');
   });
 });
+
+describe('Request body', () => {
+  it('returns 400 for malformed JSON instead of a server error', async () => {
+    const response = await request(app)
+      .post('/api/auth/login')
+      .set('Content-Type', 'application/json')
+      .send('{"email":');
+
+    expect(response.status).toBe(400);
+    expect(response.body.error.message).toMatch(/valid JSON/i);
+  });
+});
