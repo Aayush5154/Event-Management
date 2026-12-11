@@ -122,6 +122,11 @@ async function findEventOrFail(id) {
 }
 
 /** Updates only the fields that were sent. */
+/** Returns one event, whatever its date. The details page refreshes with this. */
+async function getEvent(id) {
+  return findEventOrFail(id);
+}
+
 async function updateEvent(id, values) {
   const event = await findEventOrFail(id);
 
@@ -172,6 +177,7 @@ module.exports = {
   createEvent,
   listUpcomingEvents,
   searchEvents,
+  getEvent,
   updateEvent,
   deleteEvent,
   addSeats,

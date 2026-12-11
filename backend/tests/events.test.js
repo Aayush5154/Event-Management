@@ -293,6 +293,25 @@ describe('GET /api/events/search', () => {
   });
 });
 
+describe('GET /api/events/:id', () => {
+  it('returns one event by id', async () => {
+    const event = await seedEvent({ name: 'Jazz Evening' });
+
+    const response = await request(app).get(`/api/events/${event.id}`);
+
+    expect(response.status).toBe(200);
+    expect(response.body.event).toMatchObject({ id: event.id, name: 'Jazz Evening' });
+  });
+
+  it('returns 404 for a missing event and 400 for a bad id', async () => {
+    const missing = await request(app).get(`/api/events/${new Event().id}`);
+    const badId = await request(app).get('/api/events/not-a-valid-id');
+
+    expect(missing.status).toBe(404);
+    expect(badId.status).toBe(400);
+  });
+});
+
 describe('PUT /api/events/:id', () => {
   it('lets an admin update an event', async () => {
     const event = await seedEvent();

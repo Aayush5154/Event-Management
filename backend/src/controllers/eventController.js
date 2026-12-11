@@ -46,6 +46,15 @@ async function searchEvents(req, res) {
 }
 
 /**
+ * GET /api/events/:id
+ */
+async function getEvent(req, res) {
+  const event = await eventService.getEvent(req.params.id);
+
+  res.status(200).json({ event });
+}
+
+/**
  * PUT /api/events/:id (admin only)
  */
 async function updateEvent(req, res) {
@@ -78,4 +87,12 @@ async function addSeats(req, res) {
   res.status(200).json({ event });
 }
 
-module.exports = { createEvent, listEvents, searchEvents, updateEvent, deleteEvent, addSeats };
+module.exports = {
+  createEvent,
+  listEvents,
+  searchEvents,
+  getEvent,
+  updateEvent,
+  deleteEvent,
+  addSeats,
+};
