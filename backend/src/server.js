@@ -9,6 +9,8 @@ const app = require('./app');
  */
 async function start() {
   try {
+    // Fail before connecting when a required setting is missing.
+    config.assertRequiredConfig();
     await connectDatabase();
     console.log('Connected to MongoDB');
 

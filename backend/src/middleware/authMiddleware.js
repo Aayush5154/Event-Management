@@ -1,3 +1,5 @@
+const mongoose = require('mongoose');
+
 const User = require('../models/User');
 const AppError = require('../utils/AppError');
 const { verifyToken } = require('../utils/jwt');
@@ -9,9 +11,10 @@ const { verifyToken } = require('../utils/jwt');
  */
 async function authenticate(req, res, next) {
   const header = req.headers.authorization || '';
-  const [scheme, token] = header.split(' ');
+  const match = /^Bearer\s+(.+)$/i.exec(header);
+  const token = match?.[1]?.trim();
 
-  if (scheme !== 'Bearer' || !token) {
+  if (!token) {
     return next(new AppError('Authentication required', 401));
   }
 
@@ -20,6 +23,10 @@ async function authenticate(req, res, next) {
   try {
     payload = verifyToken(token);
   } catch (error) {
+    return next(new AppError('Invalid or expired token', 401));
+  }
+
+  if (!payload?.sub || !mongoose.isValidObjectId(payload.sub)) {
     return next(new AppError('Invalid or expired token', 401));
   }
 

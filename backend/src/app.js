@@ -1,6 +1,7 @@
 const express = require('express');
 const cors = require('cors');
 
+const config = require('./config/env');
 const healthRoutes = require('./routes/healthRoutes');
 const authRoutes = require('./routes/authRoutes');
 const eventRoutes = require('./routes/eventRoutes');
@@ -15,8 +16,15 @@ const errorHandler = require('./middleware/errorHandler');
 function createApp() {
   const app = express();
 
-  app.use(cors());
-  app.use(express.json());
+  // Do not advertise the framework in response headers.
+  app.disable('x-powered-by');
+
+  // Only the listed frontend origins may call this API from a browser.
+  // Requests without an Origin header (curl, server-to-server) still work.
+  app.use(cors({ origin: config.corsOrigins }));
+
+  // A small body limit is enough for this API and limits abuse.
+  app.use(express.json({ limit: '10kb' }));
 
   app.use('/api/health', healthRoutes);
   app.use('/api/auth', authRoutes);

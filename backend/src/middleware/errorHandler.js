@@ -32,6 +32,23 @@ function errorHandler(err, req, res, next) {
     message = `Invalid value for ${err.path}`;
   }
 
+  // express.json reports malformed or oversized bodies with a "type" marker.
+  if (err.type === 'entity.parse.failed') {
+    statusCode = 400;
+    message = 'Request body must be valid JSON';
+  }
+
+  if (err.type === 'entity.too.large') {
+    statusCode = 413;
+    message = 'Request body is too large';
+  }
+
+  // Unknown failures may contain database or stack details. Keep the public
+  // message generic; the full error is still logged below.
+  if (statusCode >= 500 && !err.isOperational) {
+    message = 'Internal server error';
+  }
+
   if (statusCode >= 500 && config.nodeEnv !== 'test') {
     console.error(err);
   }

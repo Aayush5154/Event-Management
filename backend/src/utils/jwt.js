@@ -17,7 +17,12 @@ function signToken(user) {
 }
 
 function verifyToken(token) {
-  return jwt.verify(token, config.jwtSecret);
+  if (!config.jwtSecret) {
+    throw new Error('JWT_SECRET is not set');
+  }
+
+  // Pin the algorithm, so a forged token cannot choose a weaker one.
+  return jwt.verify(token, config.jwtSecret, { algorithms: ['HS256'] });
 }
 
 module.exports = { signToken, verifyToken };
