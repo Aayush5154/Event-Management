@@ -3,6 +3,7 @@ const cors = require('cors');
 
 const healthRoutes = require('./routes/healthRoutes');
 const authRoutes = require('./routes/authRoutes');
+const eventRoutes = require('./routes/eventRoutes');
 const notFoundHandler = require('./middleware/notFoundHandler');
 const errorHandler = require('./middleware/errorHandler');
 
@@ -18,6 +19,7 @@ function createApp() {
 
   app.use('/api/health', healthRoutes);
   app.use('/api/auth', authRoutes);
+  app.use('/api/events', eventRoutes);
 
   // Unknown routes and all errors use the same JSON error shape.
   app.use(notFoundHandler);
