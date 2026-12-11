@@ -1,0 +1,58 @@
+@import "tailwindcss";
+
+@theme {
+  --font-sans: "Inter", ui-sans-serif, system-ui, sans-serif;
+  --font-display: "Fraunces", Georgia, "Times New Roman", serif;
+
+  --color-ink-950: #070c18;
+  --color-ink-900: #0b1324;
+  --color-ink-850: #0f1930;
+  --color-ink-800: #131f3a;
+  --color-ink-700: #1c2b4a;
+  --color-gold-500: #e5a922;
+  --color-gold-400: #f0b429;
+  --color-gold-300: #f7cd63;
+}
+
+@layer base {
+  html {
+    color-scheme: dark;
+  }
+
+  body {
+    @apply bg-ink-950 font-sans text-slate-100 antialiased;
+    background-image:
+      radial-gradient(60rem 30rem at 15% -10%, rgba(240, 180, 41, 0.12), transparent 60%),
+      radial-gradient(50rem 30rem at 95% 0%, rgba(59, 130, 246, 0.12), transparent 60%);
+    background-attachment: fixed;
+    min-height: 100vh;
+  }
+
+  ::selection {
+    background: rgba(240, 180, 41, 0.35);
+  }
+
+  :focus-visible {
+    outline: 2px solid var(--color-gold-400);
+    outline-offset: 2px;
+  }
+}
+
+@layer components {
+  .card {
+    @apply rounded-2xl border border-white/10 bg-ink-900/80 shadow-lg shadow-black/20 backdrop-blur;
+  }
+
+  .field-label {
+    @apply mb-1.5 block text-sm font-medium text-slate-300;
+  }
+
+  .field-input {
+    @apply w-full rounded-xl border border-white/10 bg-ink-850 px-3.5 py-2.5 text-sm text-slate-100
+      placeholder:text-slate-500 focus:border-gold-400/60 focus:bg-ink-800 focus:outline-none;
+  }
+
+  .field-error {
+    @apply mt-1.5 text-xs font-medium text-rose-300;
+  }
+}
