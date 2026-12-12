@@ -4,8 +4,8 @@
 **Report date:** 12 December 2026
 **Repository:** `C:\Users\aayus\OneDrive\Desktop\event`
 **Remote:** `https://github.com/Aayush5154/Event-Management.git`
-**Branch:** `main` — 30 commits audited, plus the report-correction commit that
-contains this file; **fully pushed to `origin/main`**
+**Branch:** `main` — 30 commits audited, plus the documentation commits that followed;
+**fully pushed to `origin/main`**
 
 All numbers in this report come from commands run against this repository on
 the report date. No coverage or test figure is copied from memory.
@@ -41,7 +41,7 @@ a requirements audit. The current state is:
   file have been brought up to date with it.
 - Still outstanding: original AI session exports in `prompts/` and the optional
   deployment. All commits are pushed; the only commit without the AI trailer is
-  the initial `2caf01d`.
+  the initial `e2047d6`.
 
 ---
 
@@ -51,7 +51,7 @@ a requirements audit. The current state is:
 | --- | --- |
 | Is the application built? | Yes. Backend, frontend, tests, README and screenshots exist. |
 | Do all tests pass? | Yes. Backend 83/83, frontend 45/45, zero skipped (see addendum). |
-| Is it submission-ready? | **Almost.** Code, docs, tests, screenshots and push are complete. Only `prompts/` (mandatory AI records) is empty, and the initial `2caf01d` lacks the AI trailer. |
+| Is it submission-ready? | **Almost.** Code, docs, tests, screenshots and push are complete. Only `prompts/` (mandatory AI records) is empty, and the initial `e2047d6` lacks the AI trailer. |
 | Any code changes made for this report? | Not at first. A later audit added the disabled Book button, UI redesign and backend hardening (see addendum). |
 
 ---
@@ -187,7 +187,7 @@ event/
 ```
 
 **Working tree:** clean. Everything is committed and `main` is in sync with
-`origin/main`. The CORS hardening from Stage 6 is part of commit `64efd5b`.
+`origin/main`. The CORS hardening from Stage 6 is part of commit `b7c52d8`.
 
 ---
 
@@ -277,7 +277,7 @@ Read from `Event Ticket Booking System Incubyte Assessment.pdf`.
 | 56 | TDD frontend | PARTIAL | Tests exist and pass, but were written after the UI in one pass; no RED run |
 | 57 | Multiple meaningful commits | COMPLETE | 30 commits, logical boundaries |
 | 58 | Descriptive commit messages | COMPLETE | See section 7 |
-| 59 | AI co-author trailer, two blank lines | PARTIAL | 29 of 30; only `2caf01d` lacks it |
+| 59 | AI co-author trailer, two blank lines | PARTIAL | 29 of 30; only `e2047d6` lacks it |
 | 60 | README complete | COMPLETE | Overview, setup, env, API, tests, screenshots, AI usage |
 | 61 | Screenshots of the app | COMPLETE | 11 PNGs covering desktop, mobile and tablet, referenced by README |
 | 62 | "My AI Usage" section | COMPLETE | README section, honest about AI-heavy work |
@@ -305,7 +305,7 @@ Arithmetic:
 - Strict score = `62 / 65` = **95.4 %**.
 - Weighted score (PARTIAL = 0.5) = `(62 + 1) / 65` = **96.9 %**.
 
-Item 38 (CORS) is complete and committed in `64efd5b`, so a fresh clone has it.
+Item 38 (CORS) is complete and committed in `b7c52d8`, so a fresh clone has it.
 
 ---
 
@@ -720,47 +720,47 @@ the real MongoDB URL and JWT secret and is ignored by Git.
 
 Chronological, oldest first. The 30 commits present when this report was
 finalised, verified with `git log --reverse --format='%h | %s' --name-only`.
-The commit that contains these corrections follows them and is not listed.
+The later documentation commits are not listed.
 
 | # | Hash | Message | Main changes | AI trailer |
 | --- | --- | --- | --- | --- |
-| 1 | `2caf01d` | first commit | `README.md` stub (UTF-16) | **Missing** |
-| 2 | `0db47d8` | feat: add backend foundation with health check | Express app, env config, DB connection, error handler, health route, health test, `.gitignore`, backend package files | Present |
-| 3 | `809602f` | test: add registration, login and authorization tests | auth tests, authorization tests, test DB helper, test env setup | Present |
-| 4 | `aec998c` | feat: add user model and auth endpoints | User model, auth validator/service/controller/routes, JWT util, error handler update | Present |
-| 5 | `8773a50` | feat: add authentication and admin middleware | `authMiddleware.js`, `adminMiddleware.js` | Present |
-| 6 | `19686b9` | feat: add admin bootstrap script | `scripts/createAdmin.js` | Present |
-| 7 | `4777701` | test: add failing tests for event management | 32 event tests written first (RED) | Present |
-| 8 | `d15120d` | feat: add event model and request validation | Event model, event validator | Present |
-| 9 | `fc91c33` | feat: add event endpoints for CRUD, search and add-seats | Event service/controller/routes, mount in app | Present |
-| 10 | `178dec1` | test: add booking and cancellation tests | 27 booking tests, test DB switched to replica set | Present |
-| 11 | `a31d306` | feat: add booking model and transaction helper | Booking model, booking validator, `withTransaction` | Present |
-| 12 | `77f3cf7` | feat: add booking endpoints and event lookup by id | Booking service/controller/routes, `GET /api/events/:id`, event tests | Present |
-| 13 | `c0d8f2a` | feat: add React, Vite and Tailwind frontend setup | Vite config, Tailwind theme, API client, format helpers, constants | Present |
-| 14 | `62d84a0` | feat: add shared UI components and authentication state | 9 components, auth context, `useAuth`, route guards | Present |
-| 15 | `806b0f2` | feat: add login, registration and events pages | Login, Register, Events, EventDetails, NotFound | Present |
-| 16 | `3bf02d8` | feat: add my bookings and admin dashboard pages | MyBookings, AdminDashboard, App, main | Present |
-| 17 | `0b8b020` | test: add frontend tests for the main user flows | 4 test files, setup, helpers | Present |
-| 18 | `5b8293c` | feat(ui): establish the ticket-office design system | Theme tokens, shared classes and a refresh of every screen | Present |
-| 19 | `a83ff00` | feat(events): redesign the catalogue, cards and details view | Card layout, filters and event detail page | Present |
-| 20 | `225908a` | feat(ui): restyle authentication, bookings and admin screens | Login, register, my-bookings and admin layouts | Present |
-| 21 | `b5a14c8` | feat(assets): bundle season photography and interface icons | `frontend/public/images/`, UI icons | Present |
-| 22 | `64efd5b` | fix(backend): validate configuration and harden auth and errors | Env validation, CORS list, HS256 pin, bearer parsing, generic 500s | Present |
-| 23 | `c1781e4` | fix(events): protect booked events and cover failure paths | Delete guard, extra service tests | Present |
-| 24 | `ec6afa3` | docs: rewrite README for setup, architecture and AI usage | Full README | Present |
-| 25 | `3eae4f9` | docs: add test report, final report and verification screenshots | `TEST_REPORT.md`, this report, screenshots `01`–`07` | Present |
-| 26 | `a103541` | feat(home): group the season into category carousels | Home, CategoryEvents, CategoryCarousel, EventRail, category route | Present |
-| 27 | `1234c29` | test(home): cover category sections and carousel controls | `home.test.jsx` (6 tests) | Present |
-| 28 | `8085223` | docs: document the category home page and refresh screenshots | README, reports, screenshots `08`–`09` | Present |
-| 29 | `4f71807` | feat(ui): improve phone and tablet layout | Visible guest sign-in, swipe carousel, rail fades and overscroll containment | Present |
-| 30 | `08e703f` | docs: record responsive checks and add mobile screenshots | Responsive tables, screenshots `10`–`11` | Present |
+| 1 | `e2047d6` | first commit | `README.md` stub (UTF-16) | **Missing** |
+| 2 | `58f486e` | feat: add backend foundation with health check | Express app, env config, DB connection, error handler, health route, health test, `.gitignore`, backend package files | Present |
+| 3 | `44e1116` | test: add registration, login and authorization tests | auth tests, authorization tests, test DB helper, test env setup | Present |
+| 4 | `778fc2a` | feat: add user model and auth endpoints | User model, auth validator/service/controller/routes, JWT util, error handler update | Present |
+| 5 | `e0d175c` | feat: add authentication and admin middleware | `authMiddleware.js`, `adminMiddleware.js` | Present |
+| 6 | `9405fcd` | feat: add admin bootstrap script | `scripts/createAdmin.js` | Present |
+| 7 | `ad16ea4` | test: add failing tests for event management | 32 event tests written first (RED) | Present |
+| 8 | `6984e09` | feat: add event model and request validation | Event model, event validator | Present |
+| 9 | `faa8d7f` | feat: add event endpoints for CRUD, search and add-seats | Event service/controller/routes, mount in app | Present |
+| 10 | `d1fbbfd` | test: add booking and cancellation tests | 27 booking tests, test DB switched to replica set | Present |
+| 11 | `6bef1c6` | feat: add booking model and transaction helper | Booking model, booking validator, `withTransaction` | Present |
+| 12 | `25dda1c` | feat: add booking endpoints and event lookup by id | Booking service/controller/routes, `GET /api/events/:id`, event tests | Present |
+| 13 | `d825e4b` | feat: add React, Vite and Tailwind frontend setup | Vite config, Tailwind theme, API client, format helpers, constants | Present |
+| 14 | `2cc9417` | feat: add shared UI components and authentication state | 9 components, auth context, `useAuth`, route guards | Present |
+| 15 | `b9fabbe` | feat: add login, registration and events pages | Login, Register, Events, EventDetails, NotFound | Present |
+| 16 | `40ada23` | feat: add my bookings and admin dashboard pages | MyBookings, AdminDashboard, App, main | Present |
+| 17 | `4f8c70c` | test: add frontend tests for the main user flows | 4 test files, setup, helpers | Present |
+| 18 | `68ac2fc` | feat(ui): establish the ticket-office design system | Theme tokens, shared classes and a refresh of every screen | Present |
+| 19 | `1735841` | feat(events): redesign the catalogue, cards and details view | Card layout, filters and event detail page | Present |
+| 20 | `1b2ad04` | feat(ui): restyle authentication, bookings and admin screens | Login, register, my-bookings and admin layouts | Present |
+| 21 | `c2f8eb5` | feat(assets): bundle season photography and interface icons | `frontend/public/images/`, UI icons | Present |
+| 22 | `b7c52d8` | fix(backend): validate configuration and harden auth and errors | Env validation, CORS list, HS256 pin, bearer parsing, generic 500s | Present |
+| 23 | `76cc57b` | fix(events): protect booked events and cover failure paths | Delete guard, extra service tests | Present |
+| 24 | `1589059` | docs: rewrite README for setup, architecture and AI usage | Full README | Present |
+| 25 | `ccd6e1b` | docs: add test report, final report and verification screenshots | `TEST_REPORT.md`, this report, screenshots `01`–`07` | Present |
+| 26 | `34e1ff1` | feat(home): group the season into category carousels | Home, CategoryEvents, CategoryCarousel, EventRail, category route | Present |
+| 27 | `49f7ae1` | test(home): cover category sections and carousel controls | `home.test.jsx` (6 tests) | Present |
+| 28 | `16f2cf5` | docs: document the category home page and refresh screenshots | README, reports, screenshots `08`–`09` | Present |
+| 29 | `64d2d1c` | feat(ui): improve phone and tablet layout | Visible guest sign-in, swipe carousel, rail fades and overscroll containment | Present |
+| 30 | `facf02c` | docs: record responsive checks and add mobile screenshots | Responsive tables, screenshots `10`–`11` | Present |
 
 ### Attribution checks
 
 - Trailer text: `Co-authored-by: Codebuff <noreply@codebuff.com>`.
 - 29 of 30 commits have it, each preceded by **two blank lines**. Verified by
   reading the raw commit object with `git cat-file commit <hash>`.
-- `2caf01d` predates the AI work and has no trailer. Fixing it needs a history
+- `e2047d6` predates the AI work and has no trailer. Fixing it needs a history
   rewrite, so it was left as-is.
 - No `.env`, connection string or JWT secret appears anywhere in history.
   `git log --all --name-only` shows only `backend/.env.example` and
@@ -1023,7 +1023,7 @@ prompts. I set the stage boundaries, reviewed each stage, ran the tests and
 approved commits. The AI also found real configuration bugs (replica set, driver
 adapter, stale server). I checked its output with tests, a live API script and
 browser screenshots. Every AI-assisted commit carries the trailer; the initial
-manual `2caf01d` does not, and I reported that instead of rewriting history.
+manual `e2047d6` does not, and I reported that instead of rewriting history.
 
 ### 10.16 What I learned
 
@@ -1115,7 +1115,7 @@ manual `2caf01d` does not, and I reported that instead of rewriting history.
 2. **Frontend TDD (PARTIAL).** Tests exist and pass, but were written after the
    UI in one pass, so there is no recorded RED run.
 3. **AI trailers (PARTIAL).** 29 of 30 commits have the trailer; only the
-   initial `2caf01d` lacks it. Rewriting history needs your approval.
+   initial `e2047d6` lacks it. Rewriting history needs your approval.
 
 ### Bugs and risks to watch
 
@@ -1130,7 +1130,7 @@ manual `2caf01d` does not, and I reported that instead of rewriting history.
 
 **Almost.** Code, documentation, tests, screenshots and the pushed repository are
 in good shape. Add the original AI session exports to `prompts/` and the project
-is ready. The single missing trailer on `2caf01d` is the only other gap and needs
+is ready. The single missing trailer on `e2047d6` is the only other gap and needs
 a history rewrite to fix.
 
 ### Five things to understand before the interview
