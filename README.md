@@ -9,8 +9,24 @@ Built as the Incubyte "Event Ticket Booking System" TDD kata.
 
 ---
 
+## Live deployment
+
+| Part | URL |
+| --- | --- |
+| Frontend (Vercel) | https://kata-tan.vercel.app |
+| API (Render) | https://event-management-6w72.onrender.com |
+| Health check | https://event-management-6w72.onrender.com/api/health |
+
+The demo accounts below work on the live site. The backend runs on Render's free
+plan, which sleeps after 15 minutes of inactivity, so the first request after a
+pause can take 30–60 seconds to wake the service. The `304 Not Modified`
+responses in the browser network tab are normal HTTP caching, not errors.
+
+---
+
 ## Table of contents
 
+- [Live deployment](#live-deployment)
 - [Features](#features)
 - [Tech stack](#tech-stack)
 - [Architecture](#architecture)

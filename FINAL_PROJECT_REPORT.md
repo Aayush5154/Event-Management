@@ -4,7 +4,7 @@
 **Report date:** 12 December 2026
 **Repository:** `C:\Users\aayus\OneDrive\Desktop\event`
 **Remote:** `https://github.com/Aayush5154/Event-Management.git`
-**Branch:** `main` — 30 commits audited, plus the documentation commits that followed;
+**Branch:** `main` - 34 commits audited, including the documentation and deployment commits;
 **fully pushed to `origin/main`**
 
 All numbers in this report come from commands run against this repository on
@@ -39,9 +39,12 @@ a requirements audit. The current state is:
   See `screenshots/10-mobile-home.png` and `screenshots/11-tablet-admin.png`.
 - `TEST_REPORT.md` is the current test report, and the figures throughout this
   file have been brought up to date with it.
-- Still outstanding: original AI session exports in `prompts/` and the optional
-  deployment. All commits are pushed; the only commit without the AI trailer is
-  the initial `e2047d6`.
+- The optional deployment is done: frontend on Vercel
+  (https://kata-tan.vercel.app), API on Render
+  (https://event-management-6w72.onrender.com) and MongoDB on Atlas. Health,
+  CORS, preflight, and both demo logins were verified against the live URLs.
+- Still outstanding: original AI session exports in `prompts/`. All commits are
+  pushed; the only commit without the AI trailer is the initial `e2047d6`.
 
 ---
 
@@ -51,7 +54,7 @@ a requirements audit. The current state is:
 | --- | --- |
 | Is the application built? | Yes. Backend, frontend, tests, README and screenshots exist. |
 | Do all tests pass? | Yes. Backend 83/83, frontend 45/45, zero skipped (see addendum). |
-| Is it submission-ready? | **Almost.** Code, docs, tests, screenshots and push are complete. Only `prompts/` (mandatory AI records) is empty, and the initial `e2047d6` lacks the AI trailer. |
+| Is it submission-ready? | **Almost.** Code, docs, tests, screenshots, deployment and push are complete. Only `prompts/` (mandatory AI records) is empty, and the initial `e2047d6` lacks the AI trailer. |
 | Any code changes made for this report? | Not at first. A later audit added the disabled Book button, UI redesign and backend hardening (see addendum). |
 
 ---
@@ -275,16 +278,16 @@ Read from `Event Ticket Booking System Incubyte Assessment.pdf`.
 | --- | --- | --- | --- |
 | 55 | TDD backend Red → Green → Refactor | COMPLETE | Test commits precede implementation; session showed RED (missing module) and GREEN output |
 | 56 | TDD frontend | PARTIAL | Tests exist and pass, but were written after the UI in one pass; no RED run |
-| 57 | Multiple meaningful commits | COMPLETE | 30 commits, logical boundaries |
+| 57 | Multiple meaningful commits | COMPLETE | 34 commits, logical boundaries |
 | 58 | Descriptive commit messages | COMPLETE | See section 7 |
-| 59 | AI co-author trailer, two blank lines | PARTIAL | 29 of 30; only `e2047d6` lacks it |
+| 59 | AI co-author trailer, two blank lines | PARTIAL | 33 of 34; only `e2047d6` lacks it |
 | 60 | README complete | COMPLETE | Overview, setup, env, API, tests, screenshots, AI usage |
 | 61 | Screenshots of the app | COMPLETE | 11 PNGs covering desktop, mobile and tablet, referenced by README |
 | 62 | "My AI Usage" section | COMPLETE | README section, honest about AI-heavy work |
 | 63 | Original AI session records in `prompts/` | MISSING | Folder exists and is empty |
 | 64 | No secrets committed | COMPLETE | History scan found only `.env.example` |
-| 65 | Public repo or Git bundle | COMPLETE | Remote configured, 30 commits pushed, `main` synced with `origin/main` |
-| 66 | Optional deployed link | MISSING | Not deployed (optional, brownie points only) |
+| 65 | Public repo or Git bundle | COMPLETE | Remote configured, 34 commits pushed, `main` synced with `origin/main` |
+| 66 | Optional deployed link | COMPLETE | Frontend https://kata-tan.vercel.app · API https://event-management-6w72.onrender.com |
 
 ### Transparent completion score
 
@@ -293,9 +296,9 @@ Counted row by row from the tables above (13 backend + 16 data/business +
 
 | Status | Items |
 | --- | --- |
-| COMPLETE | 62 |
+| COMPLETE | 63 |
 | PARTIAL | 2 (56 frontend TDD, 59 trailers) |
-| MISSING | 2 (63 AI records, 66 optional deploy) |
+| MISSING | 1 (63 AI records) |
 
 Arithmetic:
 
@@ -304,6 +307,8 @@ Arithmetic:
 - Partial mandatory items = 2. Missing mandatory item = 1 (AI records).
 - Strict score = `62 / 65` = **95.4 %**.
 - Weighted score (PARTIAL = 0.5) = `(62 + 1) / 65` = **96.9 %**.
+- The optional deployment (item 66) is done: frontend on Vercel, API on Render,
+  database on MongoDB Atlas. The 63 COMPLETE total above includes it.
 
 Item 38 (CORS) is complete and committed in `b7c52d8`, so a fresh clone has it.
 
@@ -758,7 +763,7 @@ The later documentation commits are not listed.
 ### Attribution checks
 
 - Trailer text: `Co-authored-by: Codebuff <noreply@codebuff.com>`.
-- 29 of 30 commits have it, each preceded by **two blank lines**. Verified by
+- 33 of 34 commits have it, each preceded by **two blank lines**. Verified by
   reading the raw commit object with `git cat-file commit <hash>`.
 - `e2047d6` predates the AI work and has no trailer. Fixing it needs a history
   rewrite, so it was left as-is.
@@ -795,8 +800,8 @@ screenshots and the assignment PDF are part of the history, and `main` matches
 | "My AI Usage" section | Present, honest, with fixes and limitations |
 | No secrets | Verified with a search for connection strings |
 | `prompts/` session records | **EMPTY — requirement not met** |
-| Public repo | Remote configured; 30 commits pushed, `main` in sync with `origin/main` |
-| Optional deploy link | None |
+| Public repo | Remote configured; 34 commits pushed, `main` in sync with `origin/main` |
+| Optional deploy link | Frontend https://kata-tan.vercel.app · API https://event-management-6w72.onrender.com |
 
 Installation steps were exercised during this project: `npm install`,
 `npm start`, `npm run dev`, `npm test`, `npm run build` all succeeded. The
@@ -1103,10 +1108,12 @@ manual `e2047d6` does not, and I reported that instead of rewriting history.
 ### Completion
 
 - 66 requirements checked (65 mandatory, 1 optional).
-- COMPLETE: 62. PARTIAL: 2. MISSING: 2.
+- COMPLETE: 63. PARTIAL: 2. MISSING: 1.
 - Strict mandatory score: `62 / 65` = **95.4 %**.
 - Weighted score (PARTIAL = 0.5): `(62 + 1) / 65` = **96.9 %**.
-- The optional deployment is excluded from the score and is not done.
+- The optional deployment is done: frontend https://kata-tan.vercel.app, API
+  https://event-management-6w72.onrender.com (health at `/api/health`), database
+  on MongoDB Atlas.
 
 ### Mandatory requirements not fully complete
 
@@ -1114,7 +1121,7 @@ manual `e2047d6` does not, and I reported that instead of rewriting history.
    Only you can export them. Do not summarize them.
 2. **Frontend TDD (PARTIAL).** Tests exist and pass, but were written after the
    UI in one pass, so there is no recorded RED run.
-3. **AI trailers (PARTIAL).** 29 of 30 commits have the trailer; only the
+3. **AI trailers (PARTIAL).** 33 of 34 commits have the trailer; only the
    initial `e2047d6` lacks it. Rewriting history needs your approval.
 
 ### Bugs and risks to watch
@@ -1128,10 +1135,10 @@ manual `e2047d6` does not, and I reported that instead of rewriting history.
 
 ### Genuinely ready for submission?
 
-**Almost.** Code, documentation, tests, screenshots and the pushed repository are
-in good shape. Add the original AI session exports to `prompts/` and the project
-is ready. The single missing trailer on `e2047d6` is the only other gap and needs
-a history rewrite to fix.
+**Almost.** Code, documentation, tests, screenshots, the live deployment and the
+pushed repository are in good shape. Add the original AI session exports to
+`prompts/` and the project is ready. The single missing trailer on `e2047d6` is
+the only other gap and needs a history rewrite to fix.
 
 ### Five things to understand before the interview
 
