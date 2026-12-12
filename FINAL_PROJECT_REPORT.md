@@ -33,10 +33,13 @@ a requirements audit. The current state is:
   horizontal event rail per category and a dedicated page for each category.
   These were verified headlessly; see `screenshots/08-home.png` and
   `screenshots/09-category-concerts.png`.
+- The interface was checked at 320, 390, 640 and 768 px. No page overflows
+  horizontally, guest sign-in stays visible, and the carousel supports swipe.
+  See `screenshots/10-mobile-home.png` and `screenshots/11-tablet-admin.png`.
 - `TEST_REPORT.md` is the current test report. Some figures later in this file
   describe the earlier state and are superseded by the addendum above.
-- Still outstanding: original AI session exports in `prompts/`, committing and
-  pushing the working tree, and the optional deployment.
+- Still outstanding: original AI session exports in `prompts/`, pushing the
+  commits, and the optional deployment.
 
 ---
 

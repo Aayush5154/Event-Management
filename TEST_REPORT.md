@@ -20,6 +20,7 @@ not use a coverage reporter.
 | Production build | `npm run build` (in `frontend/`) | **Success**, 130 modules transformed |
 | Live UI check | Event details page for `DIW-4353` | **Passed**, no console or network errors |
 | Home and category pages | `/` and `/categories/concert` | **Passed**, carousel, category images, no console errors |
+| Responsive layout | 320, 390, 640 and 768 px widths | **Passed**, no horizontal overflow; guest sign-in visible |
 
 Backend suite time: **38.7 s**. Frontend suite time: **81.5 s** including the
 Vitest environment setup.
@@ -232,6 +233,29 @@ browser.
 | Category page | Heading **Concerts**, breadcrumb `Home / Events / Concerts`, 3 concert cards |
 | Screenshots | `screenshots/08-home.png`, `screenshots/09-category-concerts.png` |
 | Console / network | No errors recorded |
+
+### Responsive layout
+
+The main pages were measured in a headless browser at phone and tablet widths.
+For every page, `document.documentElement.scrollWidth` matched the viewport, so
+nothing forces a sideways page scroll.
+
+| Width | Pages checked | Result |
+| --- | --- | --- |
+| 320 px | Home, events, category, details, bookings, admin | No horizontal overflow |
+| 390 px | Home, events, category, details, bookings, admin | No horizontal overflow |
+| 640 px | Home, events, category, details, bookings | No horizontal overflow |
+| 768 px | Home, events, category, details, bookings, admin | No horizontal overflow |
+
+Additional observations:
+
+- A guest sees **Sign in** and **Join** at every width, including 320 px.
+- The header keeps its navigation on a second row below 640 px.
+- Forms, filters and admin fields stack; event cards move to one or two columns.
+- Event rails scroll horizontally with snap points and are swipeable; the
+  category carousel also accepts swipe gestures.
+- Screenshots: `screenshots/10-mobile-home.png` (390 px) and
+  `screenshots/11-tablet-admin.png` (768 px).
 
 ---
 

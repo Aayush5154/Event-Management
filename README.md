@@ -67,6 +67,14 @@ Built as the Incubyte "Event Ticket Booking System" TDD kata.
 - Each user sees only their own bookings, newest first, with event details,
   ticket count, total price, booking date and status.
 
+**Responsive interface**
+
+- Usable from 320 px phones through tablets and desktop.
+- Navigation moves to a second row on small screens, forms and filters stack,
+  and guest sign-in stays visible.
+- Event rails scroll horizontally with touch and snap points; the category
+  carousel supports swipe as well as its arrows and dots.
+
 **Admin dashboard**
 
 - Create, edit and delete events.
@@ -438,6 +446,14 @@ MongoDB replica set.
 
 ![Concerts category page](screenshots/09-category-concerts.png)
 
+### Mobile home page
+
+![Mobile home page](screenshots/10-mobile-home.png)
+
+### Tablet admin dashboard
+
+![Tablet admin dashboard](screenshots/11-tablet-admin.png)
+
 ### Login
 
 ![Login page](screenshots/01-login.png)
@@ -491,6 +507,11 @@ The results are recorded in [TEST_REPORT.md](TEST_REPORT.md).
 ├── README.md
 └── .gitignore
 ```
+
+`frontend/` and `backend/` are independent applications. Each has its own
+`package.json`, lockfile, environment example, source tree and test suite. There
+is no shared source and no cross-import between them; the only contract is the
+HTTP API.
 
 ---
 
