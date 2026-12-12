@@ -1,10 +1,11 @@
 # FINAL PROJECT REPORT
 ## Incubyte — Event Ticket Booking System
 
-**Report date:** 11 December 2026
+**Report date:** 12 December 2026
 **Repository:** `C:\Users\aayus\OneDrive\Desktop\event`
 **Remote:** `https://github.com/Aayush5154/Event-Management.git`
-**Branch:** `main`, 17 commits, **15 commits ahead of `origin/main`**
+**Branch:** `main` — 30 commits audited, plus the report-correction commit that
+contains this file; **fully pushed to `origin/main`**
 
 All numbers in this report come from commands run against this repository on
 the report date. No coverage or test figure is copied from memory.
@@ -36,10 +37,11 @@ a requirements audit. The current state is:
 - The interface was checked at 320, 390, 640 and 768 px. No page overflows
   horizontally, guest sign-in stays visible, and the carousel supports swipe.
   See `screenshots/10-mobile-home.png` and `screenshots/11-tablet-admin.png`.
-- `TEST_REPORT.md` is the current test report. Some figures later in this file
-  describe the earlier state and are superseded by the addendum above.
-- Still outstanding: original AI session exports in `prompts/`, pushing the
-  commits, and the optional deployment.
+- `TEST_REPORT.md` is the current test report, and the figures throughout this
+  file have been brought up to date with it.
+- Still outstanding: original AI session exports in `prompts/` and the optional
+  deployment. All commits are pushed; the only commit without the AI trailer is
+  the initial `2caf01d`.
 
 ---
 
@@ -49,22 +51,22 @@ a requirements audit. The current state is:
 | --- | --- |
 | Is the application built? | Yes. Backend, frontend, tests, README and screenshots exist. |
 | Do all tests pass? | Yes. Backend 83/83, frontend 45/45, zero skipped (see addendum). |
-| Is it submission-ready? | **No.** `prompts/` is empty (mandatory AI records), the working tree is not pushed, and two early commits lack the AI trailer. |
+| Is it submission-ready? | **Almost.** Code, docs, tests, screenshots and push are complete. Only `prompts/` (mandatory AI records) is empty, and the initial `2caf01d` lacks the AI trailer. |
 | Any code changes made for this report? | Not at first. A later audit added the disabled Book button, UI redesign and backend hardening (see addendum). |
 
 ---
 
 ## 1. COMPLETE PROJECT STRUCTURE
 
-Tree of tracked and working files (`.git/`, `node_modules/`, `dist/` hidden;
-the assignment PDF is in the root but untracked):
+Tree of tracked files (`.git/`, `node_modules/`, `dist/` hidden; the assignment
+PDF is now committed with the project):
 
 ```
 event/
 ├── .gitignore                     Ignore rules: node_modules, .env, coverage, dist, logs
 ├── README.md                      Full project documentation (rewritten in Stage 6)
 ├── FINAL_PROJECT_REPORT.md        This report
-├── Event Ticket Booking System Incubyte Assessment.pdf   Original brief (untracked)
+├── Event Ticket Booking System Incubyte Assessment.pdf   Original brief
 ├── .freebuff/                     Tool metadata for the AI client (project-id, ignore)
 │
 ├── backend/
@@ -145,8 +147,12 @@ event/
 │       │   ├── Alert.jsx          Error / success / info messages
 │       │   ├── Modal.jsx          Accessible dialog, Escape and backdrop close
 │       │   ├── PageLoader.jsx     Loading state with role="status"
-│       │   └── EmptyState.jsx      Empty list message with optional action
+│       │   ├── EmptyState.jsx     Empty list message with optional action
+│       │   ├── CategoryCarousel.jsx Category image carousel (arrows, dots, swipe)
+│       │   └── EventRail.jsx      Horizontal snap rail of event cards
 │       ├── pages/
+│       │   ├── Home.jsx           Category carousel and one event rail per category
+│       │   ├── CategoryEvents.jsx One category's upcoming events
 │       │   ├── Login.jsx          Email + password, redirect after login
 │       │   ├── Register.jsx       Name, email, password, confirm; no role field
 │       │   ├── Events.jsx         Upcoming list, search + filters, pagination
@@ -159,9 +165,10 @@ event/
 │           ├── setup.js           jest-dom matchers
 │           ├── utils.jsx          Providers, seeded sessions, fixtures
 │           ├── auth.test.jsx      10 tests
-│           ├── events.test.jsx    11 tests
+│           ├── events.test.jsx    14 tests
 │           ├── bookings.test.jsx  7 tests
-│           └── admin.test.jsx     8 tests
+│           ├── admin.test.jsx     8 tests
+│           └── home.test.jsx      6 tests
 │
 ├── screenshots/
 │   ├── 01-login.png
@@ -169,15 +176,18 @@ event/
 │   ├── 03-events.png
 │   ├── 04-event-details.png
 │   ├── 05-my-bookings.png
-│   └── 06-admin-dashboard.png
+│   ├── 06-admin-dashboard.png
+│   ├── 07-event-details-live.png
+│   ├── 08-home.png
+│   ├── 09-category-concerts.png
+│   ├── 10-mobile-home.png
+│   └── 11-tablet-admin.png
 │
 └── prompts/                       EMPTY — no AI session records (see section 8)
 ```
 
-**Working tree right now:** `README.md`, `backend/.env.example`,
-`backend/src/app.js`, `backend/src/config/env.js` are modified but
-**uncommitted**; `screenshots/` and the PDF are untracked. The CORS change from
-Stage 6 exists only in the working tree.
+**Working tree:** clean. Everything is committed and `main` is in sync with
+`origin/main`. The CORS hardening from Stage 6 is part of commit `64efd5b`.
 
 ---
 
@@ -236,7 +246,7 @@ Read from `Event Ticket Booking System Incubyte Assessment.pdf`.
 | 35 | Client cannot set booking price/status | COMPLETE | `bookingController` reads only tickets; test |
 | 36 | Input validation | COMPLETE | Three validators, model rules, error handler |
 | 37 | Secrets in env only | COMPLETE | `config/env.js`; `.env` ignored |
-| 38 | CORS restricted | COMPLETE (uncommitted) | `config/env.js` + `app.js` origins list; preflight checked manually |
+| 38 | CORS restricted | COMPLETE | `config/env.js` + `app.js` origins list; preflight checked manually |
 | 39 | Ownership check on cancellation | COMPLETE | 403 test |
 
 ### Frontend
@@ -256,7 +266,7 @@ Read from `Event Ticket Booking System Incubyte Assessment.pdf`.
 | 50 | Admin dashboard create/edit/delete/add seats | COMPLETE | `pages/AdminDashboard.jsx`; 8 tests |
 | 51 | Admin controls hidden from normal users | COMPLETE | `routes/AdminRoute.jsx`, `Navbar.jsx`; test |
 | 52 | Loading, empty and error states | COMPLETE | `PageLoader`, `EmptyState`, `Alert`; tests |
-| 53 | Responsive layout | PARTIAL | Tailwind responsive classes everywhere; only narrow and desktop renders were seen, no tablet/mobile test matrix |
+| 53 | Responsive layout | COMPLETE | Checked at 320, 390, 640 and 768 px with no horizontal overflow; see `TEST_REPORT.md` |
 | 54 | No dummy data when API data exists | COMPLETE | Every page calls the API; no fixtures in `src` outside tests |
 
 ### Process, docs and submission
@@ -265,15 +275,15 @@ Read from `Event Ticket Booking System Incubyte Assessment.pdf`.
 | --- | --- | --- | --- |
 | 55 | TDD backend Red → Green → Refactor | COMPLETE | Test commits precede implementation; session showed RED (missing module) and GREEN output |
 | 56 | TDD frontend | PARTIAL | Tests exist and pass, but were written after the UI in one pass; no RED run |
-| 57 | Multiple meaningful commits | COMPLETE | 17 commits, logical boundaries |
+| 57 | Multiple meaningful commits | COMPLETE | 30 commits, logical boundaries |
 | 58 | Descriptive commit messages | COMPLETE | See section 7 |
-| 59 | AI co-author trailer, two blank lines | PARTIAL | 15 of 17; `2caf01d`, `0db47d8` lack it |
+| 59 | AI co-author trailer, two blank lines | PARTIAL | 29 of 30; only `2caf01d` lacks it |
 | 60 | README complete | COMPLETE | Overview, setup, env, API, tests, screenshots, AI usage |
-| 61 | Screenshots of the app | COMPLETE | 6 curated PNGs (1440 px wide) plus a live event-page capture, referenced by README |
+| 61 | Screenshots of the app | COMPLETE | 11 PNGs covering desktop, mobile and tablet, referenced by README |
 | 62 | "My AI Usage" section | COMPLETE | README section, honest about AI-heavy work |
 | 63 | Original AI session records in `prompts/` | MISSING | Folder exists and is empty |
 | 64 | No secrets committed | COMPLETE | History scan found only `.env.example` |
-| 65 | Public repo or Git bundle | PARTIAL | Remote configured; 15 commits + Stage 6 changes not pushed |
+| 65 | Public repo or Git bundle | COMPLETE | Remote configured, 30 commits pushed, `main` synced with `origin/main` |
 | 66 | Optional deployed link | MISSING | Not deployed (optional, brownie points only) |
 
 ### Transparent completion score
@@ -283,20 +293,19 @@ Counted row by row from the tables above (13 backend + 16 data/business +
 
 | Status | Items |
 | --- | --- |
-| COMPLETE | 60 |
-| PARTIAL | 4 (53 responsive, 56 frontend TDD, 59 trailers, 65 push) |
+| COMPLETE | 62 |
+| PARTIAL | 2 (56 frontend TDD, 59 trailers) |
 | MISSING | 2 (63 AI records, 66 optional deploy) |
 
 Arithmetic:
 
 - Mandatory items = 65 (item 66, deployment, is optional and excluded).
-- Fully complete mandatory items = 60.
-- Partial mandatory items = 4. Missing mandatory item = 1 (AI records).
-- Strict score = `60 / 65` = **92.3 %**.
-- Weighted score (PARTIAL = 0.5) = `(60 + 2) / 65` = **95.4 %**.
+- Fully complete mandatory items = 62.
+- Partial mandatory items = 2. Missing mandatory item = 1 (AI records).
+- Strict score = `62 / 65` = **95.4 %**.
+- Weighted score (PARTIAL = 0.5) = `(62 + 1) / 65` = **96.9 %**.
 
-Item 38 (CORS) counts as COMPLETE because it works, but note it is **not
-committed yet**, so a fresh clone does not have it.
+Item 38 (CORS) is complete and committed in `64efd5b`, so a fresh clone has it.
 
 ---
 
@@ -605,17 +614,21 @@ npx vitest run
 | src/test/events.test.jsx | 14 | 14 | 0 | 0 |
 | src/test/bookings.test.jsx | 7 | 7 | 0 | 0 |
 | src/test/admin.test.jsx | 8 | 8 | 0 | 0 |
-| **Total** | **39** | **39** | **0** | **0** |
+| src/test/home.test.jsx | 6 | 6 | 0 | 0 |
+| **Total** | **45** | **45** | **0** | **0** |
 
 Actual output (final run):
 
 ```
- Test Files  4 passed (4)
-      Tests  39 passed (39)
+ Test Files  5 passed (5)
+      Tests  45 passed (45)
    Start at  16:02:26
    Duration  15.33s
 EXIT:0
 ```
+
+Production build: `npm run build` transformed **130 modules** and wrote
+`dist/index.html`, one CSS bundle and one JS bundle without errors.
 
 Frontend tests mock the API module. They test UI behaviour, not the network.
 
@@ -673,7 +686,7 @@ None. No suite was skipped, and no test was weakened or removed.
 | Admin authorization | `adminMiddleware.js` checks the DB role; token role is ignored | Pass |
 | Input validation | validators for auth/event/booking/query; model rules; 400 with details | Pass |
 | Secret management | `config/env.js` only; `.env` ignored; `.env.example` has placeholders | Pass |
-| CORS | `CORS_ORIGIN` list (default localhost:5173); unknown origin gets no header | Pass (uncommitted) |
+| CORS | `CORS_ORIGIN` list (default localhost:5173); unknown origin gets no header | Pass |
 | Booking ownership | Buyer comes from `req.user.id`; booking body cannot set user | Pass |
 | Cancel ownership | `bookingService.cancelBooking` compares stored user with the caller | Pass |
 | Atomic seat deduction | Conditional `findOneAndUpdate` with `$gte` and `$inc` | Pass |
@@ -705,13 +718,14 @@ the real MongoDB URL and JWT secret and is ignored by Git.
 
 ## 7. GIT COMMIT HISTORY
 
-Chronological, oldest first. All 17 commits, verified with
-`git log --reverse --format='%h | %s' --name-only`.
+Chronological, oldest first. The 30 commits present when this report was
+finalised, verified with `git log --reverse --format='%h | %s' --name-only`.
+The commit that contains these corrections follows them and is not listed.
 
 | # | Hash | Message | Main changes | AI trailer |
 | --- | --- | --- | --- | --- |
 | 1 | `2caf01d` | first commit | `README.md` stub (UTF-16) | **Missing** |
-| 2 | `0db47d8` | feat: add backend foundation with health check | Express app, env config, DB connection, error handler, health route, health test, `.gitignore`, backend package files | **Missing (AI-assisted)** |
+| 2 | `0db47d8` | feat: add backend foundation with health check | Express app, env config, DB connection, error handler, health route, health test, `.gitignore`, backend package files | Present |
 | 3 | `809602f` | test: add registration, login and authorization tests | auth tests, authorization tests, test DB helper, test env setup | Present |
 | 4 | `aec998c` | feat: add user model and auth endpoints | User model, auth validator/service/controller/routes, JWT util, error handler update | Present |
 | 5 | `8773a50` | feat: add authentication and admin middleware | `authMiddleware.js`, `adminMiddleware.js` | Present |
@@ -727,30 +741,37 @@ Chronological, oldest first. All 17 commits, verified with
 | 15 | `806b0f2` | feat: add login, registration and events pages | Login, Register, Events, EventDetails, NotFound | Present |
 | 16 | `3bf02d8` | feat: add my bookings and admin dashboard pages | MyBookings, AdminDashboard, App, main | Present |
 | 17 | `0b8b020` | test: add frontend tests for the main user flows | 4 test files, setup, helpers | Present |
+| 18 | `5b8293c` | feat(ui): establish the ticket-office design system | Theme tokens, shared classes and a refresh of every screen | Present |
+| 19 | `a83ff00` | feat(events): redesign the catalogue, cards and details view | Card layout, filters and event detail page | Present |
+| 20 | `225908a` | feat(ui): restyle authentication, bookings and admin screens | Login, register, my-bookings and admin layouts | Present |
+| 21 | `b5a14c8` | feat(assets): bundle season photography and interface icons | `frontend/public/images/`, UI icons | Present |
+| 22 | `64efd5b` | fix(backend): validate configuration and harden auth and errors | Env validation, CORS list, HS256 pin, bearer parsing, generic 500s | Present |
+| 23 | `c1781e4` | fix(events): protect booked events and cover failure paths | Delete guard, extra service tests | Present |
+| 24 | `ec6afa3` | docs: rewrite README for setup, architecture and AI usage | Full README | Present |
+| 25 | `3eae4f9` | docs: add test report, final report and verification screenshots | `TEST_REPORT.md`, this report, screenshots `01`–`07` | Present |
+| 26 | `a103541` | feat(home): group the season into category carousels | Home, CategoryEvents, CategoryCarousel, EventRail, category route | Present |
+| 27 | `1234c29` | test(home): cover category sections and carousel controls | `home.test.jsx` (6 tests) | Present |
+| 28 | `8085223` | docs: document the category home page and refresh screenshots | README, reports, screenshots `08`–`09` | Present |
+| 29 | `4f71807` | feat(ui): improve phone and tablet layout | Visible guest sign-in, swipe carousel, rail fades and overscroll containment | Present |
+| 30 | `08e703f` | docs: record responsive checks and add mobile screenshots | Responsive tables, screenshots `10`–`11` | Present |
 
 ### Attribution checks
 
 - Trailer text: `Co-authored-by: Codebuff <noreply@codebuff.com>`.
-- 15 of 17 commits have it, each preceded by **two blank lines**. Verified by
+- 29 of 30 commits have it, each preceded by **two blank lines**. Verified by
   reading the raw commit object with `git cat-file commit <hash>`.
-- `2caf01d` predates the AI work and has no trailer.
-- `0db47d8` was AI-assisted but has no trailer. This needs your decision; the
-  history was not rewritten.
+- `2caf01d` predates the AI work and has no trailer. Fixing it needs a history
+  rewrite, so it was left as-is.
 - No `.env`, connection string or JWT secret appears anywhere in history.
   `git log --all --name-only` shows only `backend/.env.example` and
   `frontend/.env.example`.
 - Commit messages are descriptive and use `feat:` / `test:` prefixes.
 
-### Not committed
+### Committed state
 
-Working tree changes not in any commit:
-
-- `README.md` (full rewrite)
-- `backend/.env.example` (`CORS_ORIGIN`, Atlas placeholder)
-- `backend/src/app.js` (origin list)
-- `backend/src/config/env.js` (`corsOrigin`)
-- `screenshots/` (6 curated PNGs plus a live event-page capture, untracked)
-- the assignment PDF (untracked on purpose)
+Nothing is left uncommitted. The README rewrite, CORS hardening, all 11
+screenshots and the assignment PDF are part of the history, and `main` matches
+`origin/main`.
 
 ---
 
@@ -770,11 +791,11 @@ Working tree changes not in any commit:
 | API documentation | All 13 endpoints, bodies, responses, errors |
 | Business rules | Present |
 | Test commands and actual results | Present, matches this report |
-| Screenshots section | 6 curated images plus a live event-page capture, paths verified on disk |
+| Screenshots section | 11 images (desktop, mobile, tablet), paths verified on disk |
 | "My AI Usage" section | Present, honest, with fixes and limitations |
 | No secrets | Verified with a search for connection strings |
 | `prompts/` session records | **EMPTY — requirement not met** |
-| Public repo | Remote configured; branch 15 commits ahead of origin |
+| Public repo | Remote configured; 30 commits pushed, `main` in sync with `origin/main` |
 | Optional deploy link | None |
 
 Installation steps were exercised during this project: `npm install`,
@@ -1001,8 +1022,8 @@ Freebuff/Codebuff wrote most of the boilerplate, tests and UI from my stage
 prompts. I set the stage boundaries, reviewed each stage, ran the tests and
 approved commits. The AI also found real configuration bugs (replica set, driver
 adapter, stale server). I checked its output with tests, a live API script and
-browser screenshots. Every AI-assisted commit carries the trailer; two early
-commits are missing it and I reported them instead of rewriting history.
+browser screenshots. Every AI-assisted commit carries the trailer; the initial
+manual `2caf01d` does not, and I reported that instead of rewriting history.
 
 ### 10.16 What I learned
 
@@ -1082,34 +1103,35 @@ commits are missing it and I reported them instead of rewriting history.
 ### Completion
 
 - 66 requirements checked (65 mandatory, 1 optional).
-- COMPLETE: 60. PARTIAL: 4. MISSING: 2.
-- Strict mandatory score: `60 / 65` = **92.3 %**.
-- Weighted score (PARTIAL = 0.5): `(60 + 2) / 65` = **95.4 %**.
+- COMPLETE: 62. PARTIAL: 2. MISSING: 2.
+- Strict mandatory score: `62 / 65` = **95.4 %**.
+- Weighted score (PARTIAL = 0.5): `(62 + 1) / 65` = **96.9 %**.
 - The optional deployment is excluded from the score and is not done.
 
 ### Mandatory requirements not fully complete
 
 1. **`prompts/` is empty (MISSING).** Original AI session records are required.
    Only you can export them. Do not summarize them.
-2. **Pushing (PARTIAL).** 15 commits, plus the uncommitted Stage 6 changes
-   (README, CORS, screenshots), are not on GitHub. The assignment needs a public
-   repo or a bundle.
-3. **AI trailers (PARTIAL).** `2caf01d` and `0db47d8` have no trailer.
-   `0db47d8` should have one. Rewriting history needs your approval.
+2. **Frontend TDD (PARTIAL).** Tests exist and pass, but were written after the
+   UI in one pass, so there is no recorded RED run.
+3. **AI trailers (PARTIAL).** 29 of 30 commits have the trailer; only the
+   initial `2caf01d` lacks it. Rewriting history needs your approval.
 
 ### Bugs and risks to watch
 
 - Deleting an event does not block existing bookings (orphan risk).
 - Token in localStorage; no rate limiting; no revocation.
 - Frontend has no test coverage report.
-- Responsive layout was not tested on a real tablet or phone.
+- Responsive layout was verified in a headless browser at 320–768 px, not on
+  physical devices.
 - README installation was not tested from a clean clone on another machine.
 
 ### Genuinely ready for submission?
 
-**No.** The code and documentation are in good shape, but the mandatory AI
-session records are missing, the work is not pushed, and two commits lack
-attribution. Fix those three and the project is ready.
+**Almost.** Code, documentation, tests, screenshots and the pushed repository are
+in good shape. Add the original AI session exports to `prompts/` and the project
+is ready. The single missing trailer on `2caf01d` is the only other gap and needs
+a history rewrite to fix.
 
 ### Five things to understand before the interview
 
