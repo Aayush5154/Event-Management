@@ -39,6 +39,8 @@ Built as the Incubyte "Event Ticket Booking System" TDD kata.
 **Event management**
 
 - Public list of upcoming events (past events are hidden).
+- Home page groups the season into concerts, conferences, sport and theatre, with
+  a category carousel and a separate page for each category.
 - Single event details.
 - Search by partial name and venue, case-insensitive.
 - Filter by category, date range and ticket price range. Filters combine.
@@ -153,14 +155,14 @@ cancel impossible, even with two requests at the same moment.
 
 ```
 frontend/src/
-  components/   Button, Field, Alert, EventCard, Modal, Navbar, Layout, ...
-  pages/        Login, Register, Events, EventDetails, MyBookings, AdminDashboard, NotFound
+  components/   Button, Field, Alert, EventCard, CategoryCarousel, EventRail, Modal, Navbar, Layout, ...
+  pages/        Home, Events, CategoryEvents, EventDetails, Login, Register, MyBookings, AdminDashboard, NotFound
   context/      AuthContext (user, token, login, register, logout)
   hooks/        useAuth
   routes/       ProtectedRoute, AdminRoute
   services/     api.js (one Axios client + API groups)
-  utils/        date and currency helpers
-  test/         Vitest setup, helpers and four test files
+  utils/        date, currency and category-image helpers
+  test/         Vitest setup, helpers and five test files
 ```
 
 - One Axios instance with `baseURL` from `VITE_API_URL`.
@@ -393,8 +395,9 @@ Actual result:
 ✓ src/test/admin.test.jsx (8 tests)
 ✓ src/test/auth.test.jsx (10 tests)
 ✓ src/test/bookings.test.jsx (7 tests)
-Test Files  4 passed (4)
-     Tests  39 passed (39)
+✓ src/test/home.test.jsx (6 tests)
+Test Files  5 passed (5)
+     Tests  45 passed (45)
 ```
 
 Build check:
@@ -404,8 +407,8 @@ cd frontend
 npm run build
 ```
 
-Actual result: `125 modules transformed`, built successfully (build time varies
-by machine; the final run took about 24 seconds).
+Actual result: `130 modules transformed`, built successfully (build time varies
+by machine; the final run took about 17 seconds).
 
 The full results, including the new regression tests for the disabled **Book**
 button and protected event deletion, are in [TEST_REPORT.md](TEST_REPORT.md).
@@ -426,6 +429,14 @@ with 10 parallel bookings; two parallel cancellations).
 
 All screenshots are from the running application with demo data on a local
 MongoDB replica set.
+
+### Home page and category carousel
+
+![Home page with category carousel](screenshots/08-home.png)
+
+### Category page
+
+![Concerts category page](screenshots/09-category-concerts.png)
 
 ### Login
 

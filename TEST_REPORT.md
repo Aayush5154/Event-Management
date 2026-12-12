@@ -1,7 +1,7 @@
 # Test Report
 
 **Project:** EventHub — Event Ticket Booking System
-**Date:** 11 December 2026
+**Date:** 12 December 2026
 **Environment:** Windows, Node.js v22.16.0, npm
 **Reporter:** Project author
 
@@ -16,11 +16,13 @@ not use a coverage reporter.
 | Suite | Command | Result |
 | --- | --- | --- |
 | Backend | `npm test` (in `backend/`) | **5 suites, 83 tests passed, 0 failed** |
-| Frontend | `npm test` (in `frontend/`) | **4 files, 39 tests passed, 0 failed** |
-| Production build | `npm run build` (in `frontend/`) | **Success**, 125 modules transformed |
+| Frontend | `npm test` (in `frontend/`) | **5 files, 45 tests passed, 0 failed** |
+| Production build | `npm run build` (in `frontend/`) | **Success**, 130 modules transformed |
 | Live UI check | Event details page for `DIW-4353` | **Passed**, no console or network errors |
+| Home and category pages | `/` and `/categories/concert` | **Passed**, carousel, category images, no console errors |
 
-Backend suite time: **38.7 s**. Frontend suite time: **41.5 s**.
+Backend suite time: **38.7 s**. Frontend suite time: **81.5 s** including the
+Vitest environment setup.
 
 The backend tests run against a one-node in-memory MongoDB replica set created
 by `mongodb-memory-server`. A replica set is required because bookings and
@@ -84,14 +86,17 @@ Output:
 ✓ src/test/admin.test.jsx (8 tests)
 ✓ src/test/auth.test.jsx (10 tests)
 ✓ src/test/bookings.test.jsx (7 tests)
-Test Files  4 passed (4)
-     Tests  39 passed (39)
+✓ src/test/home.test.jsx (6 tests)
+Test Files  5 passed (5)
+     Tests  45 passed (45)
 ```
 
 Coverage by page:
 
 | Area | What is checked |
 | --- | --- |
+| Home | Four category sections, category carousel controls, category links, category-specific images |
+| Category page | Filtered category listing, search parameters, unknown-category state |
 | Events | API list, loading, empty, error, search filters, pagination parameters, **enabled Book button**, **disabled Book button when sold out**, **disabled Book button when started** |
 | Event details | Quantity input, estimated total, invalid quantity blocking, successful booking and refresh, backend error, guest sign-in prompt, started event |
 | My bookings | Booking details, status, cancel flow, cancellation errors |
@@ -115,11 +120,11 @@ npm run build
 Output:
 
 ```
-✓ 125 modules transformed.
-dist/index.html                   1.01 kB │ gzip:   0.54 kB
-dist/assets/index-f4nuTNtL.css   33.57 kB │ gzip:   6.70 kB
-dist/assets/index-DX5aClac.js   372.23 kB │ gzip: 117.59 kB
-✓ built in 23.77s
+✓ 130 modules transformed.
+dist/index.html                   1.01 kB │ gzip:   0.53 kB
+dist/assets/index-BWNmFq23.css   40.83 kB │ gzip:   7.62 kB
+dist/assets/index-BG08o31p.js   387.71 kB │ gzip: 120.77 kB
+✓ built in 16.67s
 ```
 
 ---
@@ -210,6 +215,23 @@ Checks performed and observed:
 The events listing and admin screenshots were also regenerated after this event
 was added, so `03-events.png` and `06-admin-dashboard.png` now show all
 **7 upcoming events**.
+
+### Home and category pages
+
+The new home page and one category page were checked in the same headless
+browser.
+
+| Item | Value |
+| --- | --- |
+| Home | `http://localhost:5173/` |
+| Category page | `http://localhost:5173/categories/concert` |
+| Carousel | 4 slides, **Concerts** selected first; **Next category** moved to **Conferences** and its link pointed to `/categories/conference` |
+| Category sections | **Concerts programme**, **Conferences programme**, **Sport programme**, **Theatre programme** |
+| Category images | `/images/concert.jpg`, `/images/conference.jpg`, `/images/sports.jpg`, `/images/theatre.jpg`, all 1200 px wide |
+| Events shown | 7 across the four sections |
+| Category page | Heading **Concerts**, breadcrumb `Home / Events / Concerts`, 3 concert cards |
+| Screenshots | `screenshots/08-home.png`, `screenshots/09-category-concerts.png` |
+| Console / network | No errors recorded |
 
 ---
 

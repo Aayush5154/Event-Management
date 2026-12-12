@@ -24,11 +24,15 @@ a requirements audit. The current state is:
   HS256-pinned JWT verification, stricter bearer parsing, generic 500 messages,
   malformed-JSON handling, and deletion protection for events with confirmed
   bookings.
-- Test counts are now **backend 83/83** (5 suites) and **frontend 39/39**
-  (4 files). The production build succeeds.
+- Test counts are now **backend 83/83** (5 suites) and **frontend 45/45**
+  (5 files). The production build succeeds.
 - A live event page (`Diwali Celeb`, `DIW-4353`) was verified in a headless
   browser with no console errors; see `TEST_REPORT.md` and
   `screenshots/07-event-details-live.png`.
+- The home page now groups the season by category, with an image carousel, a
+  horizontal event rail per category and a dedicated page for each category.
+  These were verified headlessly; see `screenshots/08-home.png` and
+  `screenshots/09-category-concerts.png`.
 - `TEST_REPORT.md` is the current test report. Some figures later in this file
   describe the earlier state and are superseded by the addendum above.
 - Still outstanding: original AI session exports in `prompts/`, committing and
@@ -41,7 +45,7 @@ a requirements audit. The current state is:
 | Question | Answer |
 | --- | --- |
 | Is the application built? | Yes. Backend, frontend, tests, README and screenshots exist. |
-| Do all tests pass? | Yes. Backend 83/83, frontend 39/39, zero skipped (see addendum). |
+| Do all tests pass? | Yes. Backend 83/83, frontend 45/45, zero skipped (see addendum). |
 | Is it submission-ready? | **No.** `prompts/` is empty (mandatory AI records), the working tree is not pushed, and two early commits lack the AI trailer. |
 | Any code changes made for this report? | Not at first. A later audit added the disabled Book button, UI redesign and backend hardening (see addendum). |
 
