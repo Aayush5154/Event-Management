@@ -15,6 +15,7 @@ Built as the Incubyte "Event Ticket Booking System" TDD kata.
 - [Tech stack](#tech-stack)
 - [Architecture](#architecture)
 - [Prerequisites](#prerequisites)
+- [Demo accounts](#demo-accounts)
 - [Installation and setup](#installation-and-setup)
 - [Environment variables](#environment-variables)
 - [API documentation](#api-documentation)
@@ -192,6 +193,24 @@ frontend/src/
 
 ---
 
+## Demo accounts
+
+These credentials are for the assignment demo only.
+
+| Role | Email | Password |
+| --- | --- | --- |
+| Admin | `admin@eventhub.test` | `AdminPass123` |
+| User | `aayush@example.com` | `Password123` |
+
+The admin is created by the script in
+[Create an admin](#2-create-an-admin). The user account is created through the
+registration form, or already exists in the local demo database.
+
+> Change these credentials before using the application for anything other than
+> a demo.
+
+---
+
 ## Installation and setup
 
 ### 1. Backend
@@ -228,8 +247,17 @@ with the admin values in the environment:
 ```bash
 cd backend
 ADMIN_NAME="Event Admin" \
-ADMIN_EMAIL="admin@example.com" \
+ADMIN_EMAIL="admin@eventhub.test" \
 ADMIN_PASSWORD="AdminPass123" \
+node src/scripts/createAdmin.js
+```
+
+On PowerShell:
+
+```powershell
+$env:ADMIN_NAME="Event Admin"
+$env:ADMIN_EMAIL="admin@eventhub.test"
+$env:ADMIN_PASSWORD="AdminPass123"
 node src/scripts/createAdmin.js
 ```
 
@@ -510,8 +538,9 @@ Import the repository and set:
 3. Vite inlines `VITE_API_URL` at build time. If the backend URL changes, update
    the variable on Vercel and redeploy the frontend.
 4. The Atlas database starts empty. Create the admin with the script from
-   [Installation and setup](#installation-and-setup), run locally with
-   `MONGODB_URI` pointing at Atlas, or add events through the admin screen.
+   [Installation and setup](#installation-and-setup) using the credentials from
+   [Demo accounts](#demo-accounts), run locally with `MONGODB_URI` pointing at
+   Atlas, or add events through the admin screen.
 
 ---
 
