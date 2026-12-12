@@ -44,6 +44,13 @@ export default function EventRail({ events, label }) {
 
   return (
     <div className="relative">
+      {canPrevious ? (
+        <div
+          aria-hidden="true"
+          className="pointer-events-none absolute inset-y-0 left-0 z-10 w-6 bg-gradient-to-r from-paper to-transparent sm:hidden"
+        />
+      ) : null}
+
       <button
         type="button"
         aria-label={`Scroll ${label} left`}
@@ -56,8 +63,9 @@ export default function EventRail({ events, label }) {
 
       <ul
         ref={trackRef}
+        aria-label={`${label} events`}
         onScroll={updateControls}
-        className="flex snap-x snap-mandatory gap-5 overflow-x-auto pb-3 [scrollbar-width:none] [&::-webkit-scrollbar]:hidden"
+        className="flex snap-x snap-mandatory gap-5 overflow-x-auto overscroll-x-contain pb-3 [scrollbar-width:none] [&::-webkit-scrollbar]:hidden"
       >
         {events.map((event) => (
           <li
@@ -68,6 +76,13 @@ export default function EventRail({ events, label }) {
           </li>
         ))}
       </ul>
+
+      {canNext ? (
+        <div
+          aria-hidden="true"
+          className="pointer-events-none absolute inset-y-0 right-0 z-10 w-8 bg-gradient-to-l from-paper to-transparent sm:hidden"
+        />
+      ) : null}
 
       <button
         type="button"

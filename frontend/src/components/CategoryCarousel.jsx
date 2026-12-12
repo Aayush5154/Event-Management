@@ -1,4 +1,4 @@
-import { useEffect, useState } from 'react';
+import { useEffect, useRef, useState } from 'react';
 import { Link } from 'react-router-dom';
 
 import { ArrowRight } from './icons.jsx';
@@ -19,6 +19,7 @@ function pad(value) {
 export default function CategoryCarousel({ categories }) {
   const [active, setActive] = useState(0);
   const [paused, setPaused] = useState(false);
+  const touchStartX = useRef(null);
   const count = categories.length;
 
   useEffect(() => {
@@ -56,15 +57,39 @@ export default function CategoryCarousel({ categories }) {
     setActive((index) => (index + step + count) % count);
   }
 
+  function handleTouchStart(event) {
+    touchStartX.current = event.touches[0]?.clientX ?? null;
+    setPaused(true);
+  }
+
+  function handleTouchEnd(event) {
+    const start = touchStartX.current;
+    const end = event.changedTouches[0]?.clientX;
+    touchStartX.current = null;
+    setPaused(false);
+
+    if (start === null || end === undefined) {
+      return;
+    }
+
+    const distance = end - start;
+
+    if (Math.abs(distance) > 40) {
+      go(distance < 0 ? 1 : -1);
+    }
+  }
+
   return (
     <section
       aria-roledescription="carousel"
       aria-label="Browse the programme by category"
-      className="card relative overflow-hidden bg-ink"
+      className="card relative touch-pan-y overflow-hidden bg-ink"
       onMouseEnter={() => setPaused(true)}
       onMouseLeave={() => setPaused(false)}
       onFocusCapture={() => setPaused(true)}
       onBlurCapture={() => setPaused(false)}
+      onTouchStart={handleTouchStart}
+      onTouchEnd={handleTouchEnd}
     >
       <div className="relative min-h-[380px] sm:min-h-[420px]">
         {categories.map((category, index) => (

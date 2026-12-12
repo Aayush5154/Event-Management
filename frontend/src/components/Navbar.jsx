@@ -70,7 +70,7 @@ export default function Navbar() {
             <>
               <NavLink
                 to="/login"
-                className="hidden rounded-md px-3 py-2 text-sm font-medium text-ink-soft transition hover:text-ink sm:inline-flex"
+                className="inline-flex rounded-md px-2.5 py-2 text-sm font-medium text-ink-soft transition hover:text-ink"
               >
                 Sign in
               </NavLink>
