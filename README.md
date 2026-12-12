@@ -425,13 +425,13 @@ starts a one-node in-memory replica set, because transactions need one.
 Actual result:
 
 ```
-PASS tests/bookings.test.js
 PASS tests/events.test.js
+PASS tests/bookings.test.js
 PASS tests/auth.test.js
 PASS tests/authorization.test.js
 PASS tests/health.test.js
 Test Suites: 5 passed, 5 total
-Tests:       83 passed, 83 total
+Tests:       84 passed, 84 total
 ```
 
 ### Frontend
@@ -445,12 +445,12 @@ Actual result:
 
 ```
 ✓ src/test/events.test.jsx (14 tests)
-✓ src/test/admin.test.jsx (8 tests)
+✓ src/test/admin.test.jsx (9 tests)
 ✓ src/test/auth.test.jsx (10 tests)
 ✓ src/test/bookings.test.jsx (7 tests)
 ✓ src/test/home.test.jsx (6 tests)
 Test Files  5 passed (5)
-     Tests  45 passed (45)
+     Tests  46 passed (46)
 ```
 
 Build check:
@@ -460,11 +460,11 @@ cd frontend
 npm run build
 ```
 
-Actual result: `130 modules transformed`, built successfully (build time varies
-by machine; the final run took about 17 seconds).
+Actual result: `130 modules transformed`, built successfully in ~8 seconds.
 
-The full results, including the new regression tests for the disabled **Book**
-button and protected event deletion, are in [TEST_REPORT.md](TEST_REPORT.md).
+The full results, including the regression tests for the disabled **Book**
+button, date-only search filtering, modal error handling and protected event
+deletion, are in [TEST_REPORT.md](TEST_REPORT.md).
 
 ### Live end-to-end check
 
@@ -726,5 +726,6 @@ and code hardening were done with **OpenCode (DeepSeek V4.1 Flash)**.
 - AI does not know the assignment rules unless they are given. I re-read the PDF
   at each stage.
 
-Every commit that used AI help includes the trailer
-`Co-authored-by: Codebuff <noreply@codebuff.com>`.
+Every commit that used AI help includes an AI co-author trailer (such as
+`Co-authored-by: Codebuff <noreply@codebuff.com>`), and the original prompts
+from the Freebuff sessions are saved in [prompts/freebuff-prompts.txt](prompts/freebuff-prompts.txt).

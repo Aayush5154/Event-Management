@@ -24,15 +24,28 @@ function readNumber(value) {
   return NaN;
 }
 
+const DATE_ONLY_PATTERN = /^\d{4}-\d{2}-\d{2}$/;
+
 /** Parses a date from a Date object or an ISO string. Returns null when invalid. */
-function readDate(value) {
+function readDate(value, { endOfDay = false } = {}) {
   if (value instanceof Date) {
     return Number.isNaN(value.getTime()) ? null : value;
   }
 
   if (typeof value === 'string' && value.trim() !== '') {
-    const parsed = new Date(value);
-    return Number.isNaN(parsed.getTime()) ? null : parsed;
+    const trimmed = value.trim();
+    const parsed = new Date(trimmed);
+    if (Number.isNaN(parsed.getTime())) {
+      return null;
+    }
+
+    // A date-only "To date" (like 2027-01-20 from <input type="date">) should
+    // cover the whole selected day instead of stopping at midnight.
+    if (endOfDay && DATE_ONLY_PATTERN.test(trimmed)) {
+      parsed.setUTCHours(23, 59, 59, 999);
+    }
+
+    return parsed;
   }
 
   return null;
@@ -158,7 +171,7 @@ function validateEventQuery(query = {}) {
   }
 
   if (query.endDate !== undefined) {
-    const endDate = readDate(query.endDate);
+    const endDate = readDate(query.endDate, { endOfDay: true });
     if (!endDate) {
       details.push('endDate must be a valid date');
     } else {

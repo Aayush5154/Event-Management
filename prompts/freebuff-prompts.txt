@@ -1,0 +1,1715 @@
+AI Tool: Freebuff
+Note: Complete verbatim prompts given by the author during the development stages of the Incubyte Event Ticket Booking System.
+
+================================================================================
+PROMPT 1 (Setup & Stage 1: Backend Foundation)
+================================================================================
+
+We are building the Event Ticket Booking System for the Incubyte Software Craftsperson Apprentice assessment.
+
+IMPORTANT: The original assignment PDF is already present in the project root folder. Read the complete PDF before starting and treat it as the primary source of truth throughout development.
+
+## CURRENT PROJECT STATUS
+
+I have already completed the initial setup:
+
+- Root project folder: `event`
+- Backend folder: `backend`
+- `backend/.env` already exists and contains my MongoDB Atlas connection URL.
+- `backend/package.json` and `backend/package-lock.json` already exist.
+- Backend dependencies have already been installed:
+  - express
+  - mongoose
+  - dotenv
+  - cors
+  - bcryptjs
+  - jsonwebtoken
+  - nodemon
+  - jest
+  - supertest
+  - mongodb-memory-server
+- Root folders `prompts/` and `screenshots/` already exist.
+- Assignment PDF is in the root folder.
+- README.md already exists.
+
+Do not reinstall dependencies unnecessarily. First inspect package.json and verify which dependencies are actually installed. Install something only if it is genuinely missing.
+
+## ENVIRONMENT RULES
+
+- Inspect the existing `backend/.env`.
+- Use the existing MongoDB Atlas connection URL.
+- Never print or expose the actual connection string or JWT secret.
+- Never hardcode credentials.
+- Ensure `.env` is in `.gitignore`.
+- Create `.env.example` with placeholder values only if needed.
+- Do not overwrite my existing environment variables.
+
+## TECH STACK
+
+Backend:
+- Node.js
+- Express.js
+- JavaScript
+- MongoDB Atlas
+- Mongoose
+- JWT
+- bcryptjs
+
+Frontend:
+- React
+- Vite
+- JavaScript
+- Tailwind CSS
+- React Router
+- Axios
+
+Testing:
+- Jest
+- Supertest
+- mongodb-memory-server where appropriate.
+
+Prefer JavaScript over TypeScript.
+
+## STRICT TDD AND CODE QUALITY RULES
+
+1. Follow Red → Green → Refactor.
+2. Write tests before implementation.
+3. Work feature by feature.
+4. Keep controllers, services, models, routes, middleware and validators organized.
+5. Write readable, maintainable code.
+6. Avoid unnecessary abstractions and overengineering.
+7. Validate all incoming data.
+8. Implement proper error handling.
+9. Protect admin endpoints with backend authorization.
+10. Never trust frontend-supplied user IDs, roles or ticket prices.
+11. Never claim a test passed without actually running it.
+12. Explain important technical decisions in simple language so I can understand the code and explain it in my interview.
+
+## GIT RULES — VERY IMPORTANT
+
+I want multiple meaningful commits, NOT one giant commit for the entire project.
+
+- Divide work into small, logical features.
+- Commit after each independently completed feature.
+- Use natural, descriptive commit messages.
+- Use appropriate prefixes such as `feat:`, `test:`, `fix:`, `refactor:`, `docs:` and `chore:`.
+- Avoid generic messages like `update`, `changes`, or `final code`.
+- Review the Git diff and run relevant tests before each commit.
+- Do not create fake commits.
+- Do not amend previous commits unless I explicitly ask.
+
+### Mandatory AI co-author attribution
+
+Every AI-assisted commit must contain the appropriate AI co-author trailer.
+
+Use the actual AI tool identity and valid attribution email. Do not invent a human identity or blindly assume an attribution address.
+
+Follow the assignment's required formatting, including two blank lines before the trailer.
+
+Example:
+
+feat: add backend application foundation
+
+Set up the Express application and initial health endpoint.
+
+
+Co-authored-by: Actual AI Tool Name <verified-ai-email>
+
+Verify the actual commit message using `git log`.
+
+## DEVELOPMENT PLAN
+
+We will complete the project in approximately six stages:
+
+1. Repository inspection, backend foundation and testing setup.
+2. Authentication: registration, login, JWT and authorization.
+3. Event management: CRUD, search, filters and admin operations.
+4. Ticket booking, seat availability, transactions and cancellation.
+5. React frontend: authentication, events, bookings and admin dashboard.
+6. Integration testing, bug fixes, README, screenshots and final assignment compliance review.
+
+Keep referring to the assignment PDF in every stage. Do not silently skip any requirement.
+
+## YOUR FIRST TASK
+
+First inspect:
+
+1. The complete assignment PDF in the root folder.
+2. Existing folder and file structure.
+3. `backend/package.json` and installed dependencies.
+4. `backend/.env` configuration without displaying its secrets.
+5. `.gitignore` and current Git status.
+6. Existing Git commits, if any.
+
+Then:
+
+- Summarize the assignment requirements.
+- Identify any missing setup.
+- Explain the proposed backend architecture.
+- Start Stage 1: backend foundation.
+
+For Stage 1, use TDD to create a basic Express application, centralized error handling, database connection configuration and a simple health-check endpoint.
+
+Write the health-check test first, demonstrate the failing test, implement the minimum code, and demonstrate the passing test.
+
+Do not start authentication or event-management features yet.
+
+At the end, report:
+- Files created or modified.
+- Tests executed and their actual results.
+- Any remaining issues.
+- Git changes and a suggested commit message with the required AI co-author trailer.
+Then commit to the github after testing.
+
+
+================================================================================
+PROMPT 2 (Stage 2: Authentication System)
+================================================================================
+
+Continue the Incubyte Event Ticket Booking System project from the completed Stage 1.
+
+IMPORTANT:
+- Re-read the original assignment PDF in the project root before starting.
+- Follow the authentication requirements exactly as specified in the PDF.
+- Inspect the existing code before modifying anything.
+- Reuse the existing backend architecture and testing setup.
+- Do not unnecessarily reinstall dependencies or rewrite working Stage 1 code.
+
+# STAGE 2: AUTHENTICATION SYSTEM
+
+Implement a complete authentication system using:
+- Node.js
+- Express.js
+- MongoDB Atlas
+- Mongoose
+- bcryptjs
+- JSON Web Tokens (JWT)
+- Jest and Supertest
+
+## 1. Required API Endpoints
+
+### POST /api/auth/register
+
+Allow a new user to register.
+
+Requirements:
+- Accept name, email and password.
+- Validate all required fields.
+- Reject invalid email addresses.
+- Reject missing or weak passwords according to sensible validation rules.
+- Prevent duplicate email registrations.
+- Hash passwords using bcryptjs before storing them.
+- Never store plain-text passwords.
+- Return appropriate HTTP status codes and clear error messages.
+- Never return the password or password hash in API responses.
+
+### POST /api/auth/login
+
+Allow registered users to log in.
+
+Requirements:
+- Accept email and password.
+- Verify the user exists.
+- Compare the password using bcryptjs.
+- Return a signed JWT on successful login.
+- Reject invalid credentials with an appropriate response.
+- Do not reveal whether the email or password was incorrect.
+- Use JWT_SECRET and JWT_EXPIRES_IN from environment variables.
+
+## 2. User Roles and Authorization
+
+The application must support:
+- `user`
+- `admin`
+
+Important security requirements:
+- New registrations must always receive the `user` role.
+- Never allow someone to register themselves as an admin by sending `role: "admin"` in the request.
+- Create reusable authentication middleware to verify JWT tokens.
+- Create reusable admin authorization middleware.
+- Return 401 for missing or invalid authentication.
+- Return 403 when an authenticated normal user attempts an admin-only operation.
+- Never trust a role supplied by the frontend.
+
+## 3. Suggested Architecture
+
+Follow the existing project structure. If these files do not exist, create an appropriate structure:
+
+- models/User.js
+- controllers/authController.js
+- services/authService.js
+- routes/authRoutes.js
+- middleware/authMiddleware.js
+- middleware/adminMiddleware.js
+- validators/authValidator.js
+
+Keep responsibilities separated and avoid unnecessary abstractions.
+
+## 4. TDD IS MANDATORY
+
+Before implementation, identify and write tests for:
+
+1. Successful registration.
+2. Registration with missing fields.
+3. Invalid email.
+4. Duplicate email.
+5. Password hashing.
+6. Password never returned in responses.
+7. Successful login.
+8. Login with incorrect password.
+9. Login with an unregistered email.
+10. JWT generation and verification.
+11. Accessing protected routes without a token.
+12. Accessing protected routes with an invalid token.
+13. Normal user attempting an admin-only route.
+14. Registration request attempting to assign admin role.
+
+Follow this exact sequence:
+
+RED:
+- Write tests first.
+- Run tests.
+- Show the actual failing test results.
+
+GREEN:
+- Implement the minimum code required.
+- Run the tests again.
+- Show the actual passing results.
+
+REFACTOR:
+- Improve code quality without changing behavior.
+- Run the tests again.
+
+Do not skip any of these steps.
+
+## 5. Security and Configuration
+
+- Read all secrets from environment variables.
+- Never hardcode JWT secrets.
+- Never expose passwords or tokens in logs.
+- Ensure `.env` remains excluded from Git.
+- Do not display the MongoDB connection string.
+- Use consistent API error responses.
+- Handle duplicate MongoDB key errors appropriately.
+
+## 6. GIT COMMIT REQUIREMENTS
+
+Do not create one large commit for the entire authentication feature.
+
+Create separate logical commits for completed units, for example:
+- User model and registration tests.
+- Registration implementation.
+- Login and JWT implementation.
+- Authentication and admin middleware.
+- Additional authorization tests and refinements.
+
+These are examples; choose commit boundaries based on actual completed work.
+
+For every AI-assisted commit:
+- Use a natural, descriptive commit message.
+- Include the verified AI co-author trailer.
+- Maintain two blank lines before the trailer as required by the assignment.
+- Verify the trailer using Git log.
+
+Do not commit anything until I review the changes and explicitly approve.
+
+## 7. FINAL REPORT
+
+After completing Stage 2, report:
+
+1. Endpoints implemented.
+2. Files created or modified.
+3. Test cases written.
+4. Actual test results.
+5. Security measures implemented.
+6. Any remaining issues.
+7. Suggested separate Git commits with their complete AI co-author trailers.
+
+Do not start Stage 3 or implement event management yet.
+
+Explain important implementation decisions in simple language because I need to understand and defend this project in my internship interview.
+
+
+================================================================================
+PROMPT 3 (Stage 3: Event Management)
+================================================================================
+
+Continue the Incubyte Event Ticket Booking System from the completed Stage 2.
+
+IMPORTANT:
+- The original assignment PDF is present in the project root. Read and verify the event-related requirements before starting.
+- Inspect the existing backend code and tests.
+- Reuse the existing architecture, authentication middleware, validation patterns and error handling.
+- Do not rewrite working authentication functionality.
+- Do not reinstall dependencies unnecessarily.
+- Do not start booking or frontend implementation in this stage.
+
+# STAGE 3: EVENT MANAGEMENT
+
+Implement the complete Event Management module using Express.js, Mongoose and JavaScript.
+
+## 1. Event Model
+
+Create a Mongoose Event model with the fields required by the assignment:
+
+- name
+- eventCode
+- venue
+- category
+- dateTime
+- ticketPrice
+- seatsAvailable
+
+Requirements:
+
+- Every event must have a unique event code.
+- Validate required fields.
+- Ticket price must be a valid non-negative number.
+- Available seats must be a non-negative integer.
+- Event date/time must be valid.
+- Use appropriate timestamps.
+- Add a database-level unique index for eventCode.
+- Handle MongoDB duplicate-key errors properly.
+
+Use consistent naming throughout the backend.
+
+## 2. Required API Endpoints
+
+### POST /api/events
+
+Create an event.
+
+- Admin access only.
+- Validate all fields.
+- Reject duplicate event codes.
+- Return the created event with an appropriate status code.
+
+### GET /api/events
+
+Retrieve upcoming events.
+
+- Only return events whose date/time is in the future.
+- Exclude past and already-started events.
+- Support sensible pagination if it does not conflict with the assignment.
+- Return consistent response structures.
+
+### GET /api/events/search
+
+Implement event searching and filtering.
+
+Support these query parameters wherever applicable:
+
+- name
+- venue
+- category
+- startDate
+- endDate
+- minPrice
+- maxPrice
+
+Requirements:
+
+- Support partial, case-insensitive name and venue searches.
+- Support category filtering.
+- Support date-range filtering.
+- Support ticket-price range filtering.
+- Combine multiple filters correctly.
+- Validate query parameters.
+- Do not return past events.
+- Avoid unsafe regular-expression construction from user input.
+
+### PUT /api/events/:id
+
+Update an event.
+
+- Admin access only.
+- Validate the event ID.
+- Validate updated fields.
+- Handle duplicate event codes.
+- Return 404 if the event does not exist.
+- Do not allow invalid seat or price values.
+
+### DELETE /api/events/:id
+
+Delete an event.
+
+- Admin access only.
+- Validate the ID.
+- Return 404 if the event does not exist.
+- Consider existing booking dependencies. Follow the assignment requirements and avoid creating inconsistent booking records.
+
+### POST /api/events/:id/add-seats
+
+Add seats to an existing event.
+
+- Admin access only.
+- Accept a positive whole-number quantity.
+- Reject zero, negative numbers, decimals and invalid input.
+- Increase the existing available seat count correctly.
+- Return the updated event.
+
+## 3. Authorization and Security
+
+Reuse the authentication and admin middleware implemented in Stage 2.
+
+Verify:
+- Unauthenticated users cannot create, update, delete or add seats.
+- Normal authenticated users cannot perform admin operations.
+- Admins can perform permitted operations.
+- The backend, not the frontend, determines user permissions.
+
+Do not duplicate authentication logic inside every controller.
+
+## 4. Suggested Architecture
+
+Follow the existing project structure. Add files only where required:
+
+- models/Event.js
+- controllers/eventController.js
+- services/eventService.js
+- routes/eventRoutes.js
+- validators/eventValidator.js
+
+Register the event routes in the existing Express application.
+
+Keep business logic in the service layer and HTTP handling in controllers.
+
+## 5. Mandatory TDD Workflow
+
+Write tests before implementation.
+
+Include tests for:
+
+1. Admin successfully creates an event.
+2. Normal user cannot create an event.
+3. Unauthenticated user cannot create an event.
+4. Missing required event fields.
+5. Duplicate event code.
+6. Successful retrieval of upcoming events.
+7. Past events excluded from upcoming results.
+8. Partial case-insensitive name search.
+9. Venue search.
+10. Category filtering.
+11. Date-range filtering.
+12. Price-range filtering.
+13. Combining multiple filters.
+14. Admin successfully updates an event.
+15. Duplicate event code during update.
+16. Updating a nonexistent event.
+17. Admin successfully deletes an event.
+18. Normal user cannot delete an event.
+19. Admin successfully adds seats.
+20. Invalid seat quantities.
+21. Adding seats to a nonexistent event.
+22. Invalid event IDs.
+
+Follow:
+
+RED:
+- Write tests first.
+- Run them and show actual failing results.
+
+GREEN:
+- Implement the minimum required code.
+- Run the tests and show actual passing results.
+
+REFACTOR:
+- Improve code quality.
+- Run tests again.
+
+Use an isolated test database. Do not accidentally delete or modify real MongoDB Atlas application data during testing.
+
+## 6. Git Commit Rules
+
+Create multiple small commits rather than one large commit.
+
+Possible logical commit boundaries:
+
+- Event model and validation tests.
+- Event creation and retrieval.
+- Event search and filtering.
+- Event update and deletion.
+- Add-seats functionality.
+- Authorization and edge-case tests.
+
+Choose commit boundaries based on actual completed work.
+
+For every AI-assisted commit:
+- Use a natural, descriptive commit message.
+- Include the actual AI tool's verified co-author attribution.
+- Include two blank lines before the `Co-authored-by` trailer.
+- Verify the final commit message using `git log`.
+
+Do not commit until I review and explicitly approve.
+
+## 7. Final Verification
+
+After implementation:
+
+- Run the complete backend test suite, including Stage 1 and Stage 2 tests.
+- Verify existing authentication still works.
+- Check the implementation against the original assignment PDF.
+- Inspect the Git diff.
+- Do not claim success if any tests are failing.
+
+Provide a final report containing:
+
+1. All implemented event endpoints.
+2. Files created or modified.
+3. Actual test results.
+4. Search/filter examples with sample API requests.
+5. Any remaining issues.
+6. Suggested separate Git commits with complete AI co-author trailers.
+
+Explain important implementation decisions in simple language so I can understand and defend them in my interview.
+
+Do not start Stage 4 (ticket booking and cancellation) yet.
+
+
+================================================================================
+PROMPT 4 (Commit Stage 3 Updates)
+================================================================================
+
+now commit the updates
+
+
+================================================================================
+PROMPT 5 (Stage 4: Ticket Booking and Cancellation)
+================================================================================
+
+Continue the Incubyte Event Ticket Booking System from the completed Stage 3.
+
+IMPORTANT:
+- Read the original assignment PDF in the project root again.
+- Treat its booking and cancellation requirements as the source of truth.
+- Inspect the existing Event model, User model, authentication middleware, event services and tests.
+- Reuse existing code. Do not rewrite working functionality.
+- Do not reinstall dependencies unnecessarily.
+- Do not start frontend development in this stage.
+
+# STAGE 4: TICKET BOOKING AND CANCELLATION
+
+Implement the complete booking system using Node.js, Express.js, MongoDB Atlas, Mongoose and JavaScript.
+
+## 1. Booking Model
+
+Create a Booking model with these fields:
+
+- user: reference to the User who made the booking.
+- event: reference to the booked Event.
+- tickets: number of tickets booked.
+- totalPrice: total price calculated at booking time.
+- bookingDate: timestamp of booking.
+- status: `confirmed` or `cancelled`.
+
+Requirements:
+
+- Use proper Mongoose references.
+- Validate required fields.
+- Tickets must be a positive integer.
+- Total price must be a valid non-negative number.
+- Set the initial status to `confirmed`.
+- Store the price snapshot so future event price changes do not modify an existing booking's totalPrice.
+- Use timestamps where appropriate.
+
+## 2. POST /api/events/:id/book
+
+Allow authenticated users to book tickets.
+
+Request body:
+
+{
+  "tickets": 2
+}
+
+Requirements:
+
+1. User must be authenticated.
+2. Validate the event ID.
+3. Tickets must be a positive whole number.
+4. Event must exist.
+5. Event must not have started or be in the past.
+6. Requested tickets must not exceed available seats.
+7. Calculate totalPrice using the event's current ticketPrice on the backend.
+8. Never accept totalPrice, user ID or booking status from the frontend.
+9. Create a confirmed booking.
+10. Deduct the booked seats from the event.
+11. Return the booking details.
+
+### CRITICAL: PREVENT OVERSOLD BOOKINGS
+
+Use MongoDB transactions and atomic conditional updates.
+
+The seat deduction must verify that sufficient seats are available at the time of the update.
+
+Use an atomic conditional operation conceptually equivalent to:
+
+Event.findOneAndUpdate(
+  {
+    _id: eventId,
+    seatsAvailable: { $gte: tickets },
+    dateTime: { $gt: now }
+  },
+  {
+    $inc: { seatsAvailable: -tickets }
+  },
+  {
+    new: true,
+    session
+  }
+)
+
+Create the booking within the same transaction.
+
+If booking creation fails, the seat deduction must roll back.
+
+Handle transaction errors and insufficient-seat conditions correctly.
+
+Do not implement a simple read-then-update approach that can oversell tickets under concurrent requests.
+
+## 3. GET /api/bookings/me
+
+Allow authenticated users to retrieve their own bookings.
+
+Requirements:
+
+- Return only bookings belonging to the authenticated user.
+- Do not accept a user ID from the request to determine ownership.
+- Include useful event details.
+- Include booking status, ticket quantity, total price and booking date.
+- Do not expose unnecessary sensitive user information.
+- Support appropriate ordering, such as newest bookings first.
+
+## 4. POST /api/bookings/:id/cancel
+
+Allow users to cancel their own bookings.
+
+Requirements:
+
+1. User must be authenticated.
+2. Validate the booking ID.
+3. Booking must exist.
+4. Only the booking owner can cancel it.
+5. Booking must currently have `confirmed` status.
+6. Cancellation must happen before the event starts.
+7. Mark the booking as `cancelled`.
+8. Restore the exact number of seats to the associated event.
+9. Return the updated booking details.
+10. A cancelled booking cannot be cancelled again.
+
+### CRITICAL: SAFE CANCELLATION
+
+Use a MongoDB transaction for cancellation.
+
+Ensure:
+- The booking status changes from `confirmed` to `cancelled` only once.
+- Seat restoration happens in the same transaction.
+- If seat restoration fails, the booking cancellation must roll back.
+- Concurrent cancellation attempts cannot restore seats twice.
+- A user cannot cancel another user's booking.
+- Cancellation after the event starts is rejected.
+
+Use an atomic conditional booking update where appropriate.
+
+## 5. Transaction and Database Requirements
+
+- Use MongoDB sessions and transactions for booking and cancellation.
+- MongoDB Atlas should be used for the application database.
+- Use an isolated replica-set-capable test database for transaction tests.
+- Never use the production/application database for destructive tests.
+- Ensure sessions are properly committed, aborted and ended.
+- Handle transaction errors without leaking internal database details.
+
+If the current test database setup does not support transactions, configure the test environment appropriately rather than removing transaction logic from the application.
+
+## 6. Suggested Architecture
+
+Follow the existing project architecture.
+
+Create or update:
+
+- models/Booking.js
+- controllers/bookingController.js
+- services/bookingService.js
+- routes/bookingRoutes.js
+- validators/bookingValidator.js
+
+Register routes in the existing Express application.
+
+Keep booking business logic in the service layer.
+
+Avoid unnecessary abstractions.
+
+## 7. Mandatory TDD Test Cases
+
+Write tests before implementation.
+
+### Booking tests
+
+1. Authenticated user successfully books tickets.
+2. Unauthenticated user cannot book.
+3. Event does not exist.
+4. Invalid event ID.
+5. Missing ticket quantity.
+6. Zero tickets rejected.
+7. Negative ticket quantity rejected.
+8. Decimal ticket quantity rejected.
+9. Booking more tickets than available seats rejected.
+10. Booking a past event rejected.
+11. Booking an event that has already started rejected.
+12. Available seats decrease correctly.
+13. Booking stores the correct total price.
+14. Later event price changes do not change an existing booking's totalPrice.
+15. Failed booking does not deduct seats.
+16. Concurrent booking attempts cannot oversell available seats.
+
+### My Bookings tests
+
+17. Authenticated user sees only their own bookings.
+18. Unauthenticated user cannot access bookings.
+19. Event details are included in the response.
+20. Booking history is ordered appropriately.
+
+### Cancellation tests
+
+21. Booking owner successfully cancels a booking.
+22. Unauthenticated user cannot cancel.
+23. Another user cannot cancel someone else's booking.
+24. Nonexistent booking ID.
+25. Invalid booking ID.
+26. Already-cancelled booking cannot be cancelled again.
+27. Cancellation after event start is rejected.
+28. Seats are restored correctly.
+29. Failed cancellation does not restore seats.
+30. Concurrent cancellation attempts cannot restore seats twice.
+
+Use transaction-capable test infrastructure for the transaction-related tests.
+
+## 8. TDD WORKFLOW
+
+Follow this exact process:
+
+RED:
+- Identify test scenarios.
+- Write tests first.
+- Run tests and show actual failing results.
+
+GREEN:
+- Implement the minimum code required.
+- Run tests and show actual passing results.
+
+REFACTOR:
+- Refactor for clarity and maintainability.
+- Run the relevant tests again.
+
+Do not skip failing tests or weaken tests just to make the implementation pass.
+
+## 9. Git Commit Rules
+
+Create multiple focused commits, not one large commit.
+
+Possible commit boundaries:
+
+- Booking model and validation tests.
+- Ticket booking service and tests.
+- Atomic seat deduction and transaction handling.
+- My Bookings endpoint.
+- Cancellation service and tests.
+- Concurrent booking/cancellation and edge-case tests.
+
+Choose commit boundaries according to actual completed work.
+
+For every AI-assisted commit:
+- Use a natural, descriptive commit message.
+- Add the actual AI tool's verified `Co-authored-by` trailer.
+- Maintain two blank lines before the trailer.
+- Verify using `git log`.
+
+Do not commit until I review the changes and explicitly approve.
+
+## 10. Final Verification
+
+After completing Stage 4:
+
+- Run the entire backend test suite, including previous stages.
+- Verify authentication and event management still work.
+- Test booking and cancellation using realistic scenarios.
+- Verify available seats before and after booking/cancellation.
+- Verify price snapshots.
+- Verify ownership and authorization.
+- Verify transaction rollback behavior.
+- Cross-check every booking requirement against the original assignment PDF.
+- Inspect the Git diff.
+
+Provide a final report containing:
+
+1. Booking endpoints implemented.
+2. Booking and cancellation logic explained.
+3. Files created or modified.
+4. Actual test results.
+5. Transaction and concurrency protections.
+6. Any remaining issues.
+7. Suggested focused Git commits with complete AI co-author trailers.
+
+Explain the important code in beginner-friendly language because I must be able to explain it during my Incubyte interview.
+
+Do not start Stage 5 (React frontend) yet.
+
+
+================================================================================
+PROMPT 6 (Stage 5: Complete React Frontend)
+================================================================================
+
+Continue the Incubyte Event Ticket Booking System from the completed Stage 4.
+
+IMPORTANT:
+- Read the original assignment PDF in the project root.
+- Inspect the existing backend implementation and API endpoints.
+- Verify that Stages 1–4 are completed.
+- Reuse existing APIs and authentication logic.
+- Do not rewrite working backend code.
+- Do not reinstall dependencies unnecessarily.
+- Build the frontend in JavaScript, not TypeScript.
+- Do not start final documentation or deployment yet.
+
+# STAGE 5: COMPLETE REACT FRONTEND
+
+## 1. Frontend Technology
+
+Use:
+
+- React
+- Vite
+- JavaScript
+- Tailwind CSS
+- React Router
+- Axios
+
+First inspect the repository to determine whether a frontend already exists.
+
+If it does not exist, create the React application in:
+
+`frontend/`
+
+Keep the backend in:
+
+`backend/`
+
+The root structure should remain organized.
+
+## 2. UI DESIGN REQUIREMENTS
+
+Build a modern, professional event-booking application.
+
+Design direction:
+
+- Clean and premium-looking interface.
+- Responsive layout for desktop, tablet and mobile.
+- Consistent spacing and typography.
+- Attractive event cards.
+- Clear navigation.
+- Good loading, empty and error states.
+- Accessible form labels and buttons.
+- Consistent colors and visual hierarchy.
+
+Avoid an overly complicated interface.
+
+Do not use dummy data when real backend API data is available.
+
+## 3. Authentication Pages
+
+### Registration
+
+Create a registration page with:
+
+- Name
+- Email
+- Password
+- Confirm password
+
+Requirements:
+- Validate input.
+- Show useful validation messages.
+- Call POST `/api/auth/register`.
+- Do not allow users to select their own admin role.
+- Redirect appropriately after successful registration.
+
+### Login
+
+Create a login page with:
+
+- Email
+- Password
+
+Requirements:
+- Call POST `/api/auth/login`.
+- Store authentication credentials safely according to the application's chosen approach.
+- Handle expired or invalid tokens.
+- Display useful error messages.
+- Redirect users after successful login.
+
+Never hardcode credentials.
+
+## 4. Upcoming Events Page
+
+Create a main events page.
+
+Requirements:
+
+- Fetch upcoming events from GET `/api/events`.
+- Display event name, venue, category, date, ticket price and available seats.
+- Add a search bar.
+- Add filters for category, date range and price range.
+- Connect filters to GET `/api/events/search`.
+- Add loading, empty and error states.
+- Provide a clear event details view.
+
+Booking controls must be disabled when:
+- No seats are available.
+- The event has already started.
+- The user is not authenticated.
+
+Use actual API data.
+
+## 5. Event Booking UI
+
+When a user selects an event:
+
+- Show event details.
+- Allow the user to select ticket quantity.
+- Validate positive whole-number quantities.
+- Display an estimated total based on the event's current ticket price.
+- Submit booking using POST `/api/events/:id/book`.
+- Handle insufficient seats and other backend errors.
+- Refresh the relevant event availability after successful booking.
+- Show a clear booking confirmation.
+
+The backend remains responsible for calculating the actual total price.
+
+Never trust frontend calculations for the final booking amount.
+
+## 6. My Bookings Page
+
+Create a My Bookings page.
+
+- Fetch bookings using GET `/api/bookings/me`.
+- Display event information.
+- Show ticket quantity.
+- Show total price.
+- Show booking date.
+- Show booking status.
+- Provide a Cancel Booking button for eligible confirmed bookings.
+- Call POST `/api/bookings/:id/cancel`.
+- Refresh booking and event data after cancellation.
+- Disable cancellation when the event has started or booking is already cancelled.
+
+Handle loading, errors and empty booking history.
+
+## 7. Admin Dashboard
+
+Create an admin dashboard accessible only to admin users.
+
+Include:
+
+- Create Event form.
+- Edit Event functionality.
+- Delete Event functionality.
+- Add Seats functionality.
+- List and manage events.
+
+Use these existing endpoints:
+
+- POST `/api/events`
+- PUT `/api/events/:id`
+- DELETE `/api/events/:id`
+- POST `/api/events/:id/add-seats`
+
+Requirements:
+
+- Validate all forms.
+- Display success and error messages.
+- Confirm before deleting an event.
+- Refresh event data after changes.
+- Do not expose admin controls to regular users.
+
+IMPORTANT: Frontend role checks are only for user experience. Backend authorization must remain the actual security boundary.
+
+## 8. Frontend Architecture
+
+Use a clean structure similar to:
+
+frontend/src/
+- components/
+- pages/
+- context/
+- services/
+- routes/
+- hooks/
+- App.jsx
+- main.jsx
+
+Suggested pages:
+
+- Login.jsx
+- Register.jsx
+- Events.jsx
+- EventDetails.jsx
+- MyBookings.jsx
+- AdminDashboard.jsx
+- NotFound.jsx
+
+Create:
+- Axios API client with a centralized base URL.
+- Authentication context.
+- Protected routes.
+- Admin-only routes.
+- Reusable components for forms, buttons, event cards and loading states.
+
+Use environment variables for the backend API URL.
+
+Create `frontend/.env.example` with placeholder values.
+
+Do not hardcode API URLs throughout the application.
+
+## 9. Frontend Testing
+
+Use Vitest and React Testing Library if compatible with the existing frontend setup.
+
+Write tests for important user flows:
+
+1. Registration form validation.
+2. Login form validation.
+3. Successful login.
+4. Authentication context behavior.
+5. Protected routes.
+6. Admin-only route protection.
+7. Upcoming events rendering.
+8. Search and filter behavior.
+9. Booking quantity validation.
+10. Successful booking.
+11. Booking error handling.
+12. My Bookings rendering.
+13. Cancellation flow.
+14. Admin event creation.
+15. Admin event editing.
+16. Admin event deletion.
+17. Add seats functionality.
+18. Loading and empty states.
+
+Test important behavior rather than writing superficial tests just to increase test count.
+
+## 10. TDD AND DEVELOPMENT WORKFLOW
+
+Follow this process for each meaningful frontend feature:
+
+RED:
+- Identify the required behavior.
+- Write tests first.
+- Run tests and show failing results.
+
+GREEN:
+- Implement the minimum UI and logic.
+- Run tests and show passing results.
+
+REFACTOR:
+- Improve component structure and readability.
+- Run tests again.
+
+Do not claim tests passed without running them.
+
+## 11. Git Commit Rules
+
+Create multiple small, meaningful commits.
+
+Possible commit boundaries:
+
+- React frontend initialization and configuration.
+- Authentication pages and context.
+- Protected routes and API client.
+- Events listing and search filters.
+- Event details and booking interface.
+- My Bookings and cancellation interface.
+- Admin dashboard and event management.
+- Frontend tests and UI refinements.
+
+For every AI-assisted commit:
+- Use natural, descriptive commit messages.
+- Include the actual AI tool's verified co-author trailer.
+- Keep two blank lines before the trailer.
+- Verify commit messages using `git log`.
+
+Do not commit until I review the changes and explicitly approve.
+
+## 12. FINAL STAGE REPORT
+
+After completing the frontend:
+
+1. List all pages and components implemented.
+2. Explain the frontend-backend integration.
+3. List environment variables required.
+4. Report actual frontend test results.
+5. Report any backend changes and why they were needed.
+6. Identify incomplete features or bugs.
+7. Verify every frontend requirement against the original PDF.
+8. Inspect the Git diff.
+
+Explain the important frontend flows in simple language so I can confidently explain the application in an interview.
+
+Do not start Stage 6 (final testing, README, screenshots and submission preparation) yet.
+
+
+================================================================================
+PROMPT 7 (Commit Stage 5 Updates)
+================================================================================
+
+please commit the work of till now
+
+
+================================================================================
+PROMPT 8 (Stage 6: Final Integration and Quality Audit)
+================================================================================
+
+Continue the Incubyte Event Ticket Booking System from the completed Stage 5.
+
+This is the final development and submission-preparation stage.
+
+IMPORTANT:
+- The original assignment PDF is present in the project root.
+- Read the complete PDF again.
+- Treat it as the final source of truth.
+- Inspect the complete frontend and backend before making changes.
+- Do not blindly rewrite working code.
+- Do not reinstall dependencies unnecessarily.
+- Do not introduce new features that are not required.
+- Focus on correctness, reliability, documentation and submission readiness.
+
+# STAGE 6: FINAL INTEGRATION AND QUALITY AUDIT
+
+## 1. Complete Application Verification
+
+Verify the complete application from frontend to backend.
+
+Check these user journeys:
+
+### Authentication
+- User registration.
+- Duplicate email rejection.
+- User login.
+- Invalid credentials rejection.
+- JWT authentication.
+- Protected routes.
+- Admin authorization.
+
+### Event Management
+- Upcoming events listing.
+- Event details.
+- Search by name and venue.
+- Category filtering.
+- Date-range filtering.
+- Price-range filtering.
+- Admin creates an event.
+- Admin updates an event.
+- Admin deletes an event.
+- Admin adds seats.
+- Duplicate event code rejection.
+
+### Ticket Booking
+- Authenticated user books tickets.
+- Invalid ticket quantity rejected.
+- Insufficient seats rejected.
+- Past or started event booking rejected.
+- Available seats decrease correctly.
+- Booking total price is stored as a snapshot.
+- Users see only their own bookings.
+
+### Cancellation
+- Booking owner cancels a booking.
+- Another user cannot cancel the booking.
+- Already-cancelled booking cannot be cancelled again.
+- Cancellation after event start is rejected.
+- Seats are restored correctly.
+- Concurrent booking and cancellation cannot corrupt seat counts.
+
+### Frontend
+- Registration and login work.
+- Navigation works.
+- Events display correctly.
+- Search and filters work.
+- Booking flow works.
+- My Bookings works.
+- Cancellation works.
+- Admin dashboard works.
+- Responsive layout works.
+- Loading, empty and error states work.
+
+Fix genuine bugs discovered during verification.
+
+## 2. Complete Automated Testing
+
+Run:
+
+- All backend tests.
+- All frontend tests.
+- Integration tests where configured.
+- Any existing validation or lint checks.
+
+Requirements:
+
+- Report actual test results.
+- Do not skip failing tests.
+- Do not weaken or delete tests simply to obtain a passing result.
+- Do not claim coverage percentages without generating an actual coverage report.
+- Fix failures and rerun the relevant tests.
+- Clearly identify any tests that cannot run and explain why.
+
+Verify MongoDB transaction tests using a transaction-capable test database.
+
+Never run destructive tests against the real application database.
+
+## 3. Security Audit
+
+Review:
+
+- Password hashing.
+- JWT verification.
+- Authentication middleware.
+- Admin authorization.
+- Request validation.
+- Environment variable handling.
+- `.env` exclusion from Git.
+- No secrets in logs or source code.
+- No user ID or role trust from frontend.
+- No client-supplied booking prices.
+- Ownership checks for cancellation.
+- Atomic seat updates.
+- Transaction rollback behavior.
+- Proper CORS configuration.
+
+Fix any genuine security issue.
+
+Do not expose secrets while reporting results.
+
+## 4. README.md — Complete Project Documentation
+
+Create a professional README.md at the project root.
+
+Include:
+
+### Project Overview
+- Project name.
+- Problem statement.
+- Main functionality.
+- Technology stack.
+
+### Features
+- Authentication.
+- Event management.
+- Event search and filtering.
+- Ticket booking.
+- Booking cancellation.
+- Admin dashboard.
+
+### Architecture
+- Explain frontend and backend structure.
+- Explain the database models.
+- Explain the API flow.
+- Explain booking transactions and seat management.
+
+### Prerequisites
+- Node.js.
+- npm.
+- MongoDB Atlas account or compatible MongoDB deployment.
+
+### Installation and Setup
+
+Give exact commands to run the project locally.
+
+Document backend setup:
+
+- Navigate to backend.
+- Install dependencies if needed.
+- Configure `.env`.
+- Start the backend.
+
+Document frontend setup:
+
+- Navigate to frontend.
+- Install dependencies if needed.
+- Configure frontend environment variables.
+- Start the frontend.
+
+Use placeholders for all secrets.
+
+### Environment Variables
+
+Document required variable names and example placeholder values.
+
+Never include the actual MongoDB URL, password or JWT secret.
+
+### API Documentation
+
+Document every required endpoint with:
+
+- HTTP method.
+- Route.
+- Authentication requirement.
+- Admin requirement.
+- Request body or query parameters.
+- Expected response behavior.
+
+### Testing
+
+Include exact test commands and actual test results.
+
+Do not invent test numbers or coverage figures.
+
+### Screenshots
+
+Include a screenshots section with actual screenshots of:
+
+- Login.
+- Registration.
+- Events listing.
+- Event details and booking.
+- My Bookings.
+- Admin dashboard.
+
+Only include screenshots that actually exist.
+
+### My AI Usage
+
+This section is mandatory according to the assignment.
+
+Explain honestly:
+
+- Which AI tools were used.
+- How AI assisted with planning, implementation, debugging and testing.
+- How generated code was reviewed and verified.
+- Which parts required manual decisions or corrections.
+- What I learned from AI-assisted development.
+- Limitations of AI-generated suggestions and how they were checked.
+
+Do not falsely claim that all code was written manually.
+
+## 5. AI PROMPTS AND SESSION RECORDS
+
+The assignment requires original AI session records.
+
+Inspect the existing `prompts/` directory.
+
+- Preserve original prompt/session exports.
+- Include the complete original AI conversation records used for development.
+- Prefer original `.md`, `.json`, `.jsonl` or `.txt` exports.
+- Do not replace original sessions with summaries.
+- Do not fabricate AI session transcripts.
+- If an AI tool does not support export, document that limitation and use a permitted complete conversation copy.
+- Redact credentials, passwords, API keys and private information.
+- Include OpenCode sessions as well as other AI sessions used for the project.
+
+Do not claim this requirement is complete unless the actual records are present.
+
+## 6. Screenshots
+
+Inspect the `screenshots/` directory.
+
+If screenshots are missing:
+
+- Identify the exact screens that still need screenshots.
+- Capture screenshots only using an available, working method.
+- Do not generate fake application screenshots.
+- Do not use placeholder images as proof of functionality.
+
+Make sure README references the actual screenshot filenames.
+
+## 7. Git History Audit
+
+Inspect the complete Git history.
+
+Requirements:
+
+- Verify that development happened through multiple meaningful commits.
+- Check commit messages for clarity.
+- Check AI-assisted commits for the required co-author trailer.
+- Ensure two blank lines appear before each co-author trailer.
+- Verify that no `.env`, credentials, API keys or other secrets were committed.
+- Check that the assignment PDF and required project files are present as expected.
+
+Do not fabricate commits or rewrite existing history.
+
+If any required AI attribution is missing, report it and ask me before changing existing commits.
+
+## 8. Final Assignment PDF Compliance Checklist
+
+Create a requirement-by-requirement checklist based on the original assignment PDF.
+
+For each requirement, report one of:
+
+- COMPLETE — implemented and verified.
+- PARTIAL — implemented but not fully verified.
+- MISSING — not implemented.
+- BLOCKED — cannot be verified because of an external dependency or missing information.
+
+Include:
+
+- Backend requirements.
+- Frontend requirements.
+- Authentication and security.
+- Business rules.
+- TDD and testing.
+- Git commit requirements.
+- README requirements.
+- AI usage disclosure.
+- Original AI session records.
+- Screenshots.
+- Submission requirements.
+
+Never mark something COMPLETE without evidence.
+
+## 9. Git Commit Rules
+
+Do not create one giant final commit.
+
+Create separate focused commits for documentation, tests, bug fixes and other completed changes.
+
+For every AI-assisted commit:
+
+- Use a natural, descriptive commit message.
+- Add the actual AI tool's verified co-author trailer.
+- Keep two blank lines before the trailer.
+- Verify the final commit using `git log`.
+
+Do not commit anything until I review the final changes and explicitly approve.
+
+## 10. FINAL REPORT
+
+At the end, provide:
+
+1. Overall project status.
+2. Backend test results.
+3. Frontend test results.
+4. Integration test results.
+5. Security audit findings.
+6. README and documentation status.
+7. Screenshots status.
+8. AI session records status.
+9. Git history and attribution status.
+10. Assignment PDF compliance checklist.
+11. All remaining issues and blockers.
+12. Exact commands to run the project locally.
+13. Exact submission steps.
+
+Be honest and precise. Do not mark the project submission-ready if mandatory requirements remain incomplete.
+
+Explain the most important implementation decisions in simple language so I can confidently defend the project in my Incubyte interview.
+
+
+================================================================================
+PROMPT 9 (Final Project Report Generation)
+================================================================================
+
+The development stages of the Incubyte Event Ticket Booking System are now complete.
+
+I need a comprehensive final project report so I can review the entire application, understand its implementation and prepare for my internship assessment.
+
+IMPORTANT:
+- Do not start new development.
+- Do not modify existing code.
+- Do not create new commits.
+- Do not claim anything is complete without verification.
+- Inspect the actual repository, test results, Git history and original assignment PDF.
+- Keep all secrets and credentials hidden.
+
+## 1. COMPLETE PROJECT STRUCTURE
+
+Show the complete directory tree of the project.
+
+Include:
+- Backend folders and files.
+- Frontend folders and files.
+- Tests.
+- Models, controllers, services and routes.
+- Middleware and validators.
+- Documentation.
+- Screenshots.
+- AI prompts and session records.
+
+Briefly explain the purpose of every important folder and file.
+
+## 2. ASSIGNMENT REQUIREMENTS AUDIT
+
+Read the original assignment PDF and create a complete requirement-by-requirement checklist.
+
+For each requirement, report:
+
+- COMPLETE: implemented and verified.
+- PARTIAL: implemented but not fully verified.
+- MISSING: not implemented.
+- BLOCKED: cannot be verified.
+
+Include backend, frontend, authentication, booking, cancellation, TDD, Git, documentation and AI usage requirements.
+
+Mention the exact file or API endpoint that implements each requirement.
+
+## 3. COMPLETE API DOCUMENTATION
+
+List every implemented API endpoint.
+
+For each endpoint provide:
+
+- HTTP method.
+- URL.
+- Purpose.
+- Authentication requirement.
+- Admin requirement.
+- Request body or query parameters.
+- Expected success response.
+- Important error responses.
+
+Use actual implemented routes. Do not invent endpoints.
+
+## 4. DATABASE EXPLANATION
+
+Explain:
+
+- User model.
+- Event model.
+- Booking model.
+- Relationships between collections.
+- Important validation rules.
+- Unique indexes.
+- How ticket price snapshots work.
+- How MongoDB transactions protect bookings and cancellations.
+- How concurrent booking requests are handled.
+
+Include simple examples where useful.
+
+## 5. TEST REPORT
+
+Run the complete test suite again if necessary.
+
+Report separately:
+
+- Backend tests.
+- Frontend tests.
+- Integration tests.
+- Transaction and concurrency tests.
+- Coverage results, only if actual coverage was generated.
+
+For every test suite show:
+- Command executed.
+- Total tests.
+- Passed.
+- Failed.
+- Skipped.
+- Actual execution status.
+
+Do not fabricate numbers.
+
+## 6. SECURITY AUDIT
+
+Report the actual implementation status of:
+
+- Password hashing.
+- JWT authentication.
+- Admin authorization.
+- Input validation.
+- Secret management.
+- CORS.
+- Booking ownership checks.
+- Atomic seat deduction.
+- Transaction rollback.
+- Protection against overselling.
+
+Mention any unresolved security risks.
+
+## 7. GIT COMMIT HISTORY
+
+Show the complete commit history in chronological order.
+
+For each commit include:
+- Commit hash.
+- Commit message.
+- Main changes.
+
+Verify AI co-author attribution for AI-assisted commits.
+
+Check:
+- Multiple meaningful commits exist.
+- Commit messages are descriptive.
+- Co-author trailers are present where required.
+- Two blank lines precede the trailer.
+- No `.env` or secrets were committed.
+
+Do not rewrite Git history.
+
+## 8. README AND SUBMISSION REQUIREMENTS
+
+Verify:
+
+- README.md is complete.
+- Installation steps work.
+- Environment variables are documented with placeholders.
+- Screenshots exist and are referenced correctly.
+- My AI Usage section exists.
+- Test report is accurate.
+- `prompts/` contains original AI session records.
+- No secrets are exposed.
+- Submission repository is configured as required by the assignment.
+
+## 9. RUNNING THE PROJECT
+
+Give me exact commands to run:
+
+1. MongoDB/backend.
+2. Frontend.
+3. Backend tests.
+4. Frontend tests.
+
+Explain which terminal should run each command.
+
+Show the required environment variable names using placeholder values only.
+
+## 10. INTERVIEW PREPARATION
+
+Prepare an explanation of this project in simple beginner-friendly language.
+
+Include:
+
+1. Project overview in 60 seconds.
+2. Problem this application solves.
+3. Complete architecture.
+4. Frontend-to-backend request flow.
+5. Authentication flow.
+6. JWT and middleware.
+7. MongoDB schema relationships.
+8. Event creation and search.
+9. Ticket booking flow.
+10. Atomic seat deduction.
+11. MongoDB transactions.
+12. Cancellation and seat restoration.
+13. TDD: Red, Green, Refactor.
+14. Important technical challenges and their solutions.
+15. How AI tools were used.
+16. What I learned while building this project.
+
+Also prepare 15 likely technical interview questions with answers based on the actual codebase.
+
+Do not describe functionality that is not actually implemented.
+
+## 11. FINAL SUMMARY
+
+At the end, provide:
+
+- Overall completion percentage only if you can calculate it transparently from the checklist.
+- Mandatory requirements still missing.
+- Bugs or risks that need attention.
+- Whether the project is genuinely ready for submission.
+- The most important five things I should personally understand before the interview.
+
+Save this report as:
+
+`FINAL_PROJECT_REPORT.md`
+
+Also print a concise summary in the terminal.
+
+Do not make any code changes or commits while generating this report.

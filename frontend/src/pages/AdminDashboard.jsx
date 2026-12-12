@@ -222,7 +222,7 @@ export default function AdminDashboard() {
       setSeatsValue('10');
       await loadEvents();
     } catch (requestError) {
-      setError(getErrorMessage(requestError, 'Could not add seats'));
+      setSeatsError(getErrorMessage(requestError, 'Could not add seats'));
     } finally {
       setSavingSeats(false);
     }
@@ -314,7 +314,7 @@ export default function AdminDashboard() {
               label="Ticket price"
               type="number"
               min="0"
-              step="1"
+              step="0.01"
               name="ticketPrice"
               value={form.ticketPrice}
               onChange={(event) => updateForm('ticketPrice', event.target.value)}
@@ -467,7 +467,7 @@ export default function AdminDashboard() {
               label="Ticket price"
               type="number"
               min="0"
-              step="1"
+              step="0.01"
               name="edit-ticketPrice"
               value={editForm.ticketPrice}
               onChange={(event) =>

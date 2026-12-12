@@ -251,6 +251,22 @@ describe('GET /api/events/search', () => {
     expect(response.body.events.map((event) => event.eventCode)).toEqual(['CONF-001']);
   });
 
+  it('includes events on the selected day when endDate is a YYYY-MM-DD date string', async () => {
+    const targetDay = new Date(Date.now() + 25 * 24 * 60 * 60 * 1000);
+    targetDay.setUTCHours(19, 30, 0, 0);
+    await seedEvent({
+      eventCode: 'EVENING-01',
+      name: 'Evening Gala',
+      dateTime: targetDay,
+    });
+
+    const dateOnly = targetDay.toISOString().slice(0, 10);
+    const response = await search(`?startDate=${dateOnly}&endDate=${dateOnly}`);
+
+    expect(response.status).toBe(200);
+    expect(response.body.events.map((event) => event.eventCode)).toContain('EVENING-01');
+  });
+
   it('filters by ticket price range', async () => {
     const response = await search('?minPrice=900&maxPrice=2000');
 

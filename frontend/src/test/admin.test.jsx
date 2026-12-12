@@ -208,4 +208,19 @@ describe('Admin dashboard', () => {
     expect(await screen.findByText('Enter a whole number of at least 1.')).toBeInTheDocument();
     expect(eventsApi.addSeats).not.toHaveBeenCalled();
   });
+
+  it('shows the backend error inside the add seats modal when adding seats fails', async () => {
+    const user = userEvent.setup();
+    eventsApi.list.mockResolvedValue(listWith([makeEvent()]));
+    eventsApi.addSeats.mockRejectedValue(apiError('Event not found', 404));
+
+    renderWithProviders(<AdminDashboard />);
+
+    await user.click(await screen.findByRole('button', { name: /add seats/i }));
+
+    const dialog = screen.getByRole('dialog', { name: /add seats/i });
+    await user.click(within(dialog).getByRole('button', { name: /^add seats$/i }));
+
+    expect(await within(dialog).findByText('Event not found')).toBeInTheDocument();
+  });
 });

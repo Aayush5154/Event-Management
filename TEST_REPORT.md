@@ -5,9 +5,8 @@
 **Environment:** Windows, Node.js v22.16.0, npm
 **Reporter:** Project author
 
-All figures below are copied from command output produced on the date above.
-Tests are not skipped, and no coverage number is claimed because the project does
-not use a coverage reporter.
+All figures below are copied from actual command output produced on this machine.
+No tests are skipped, and backend coverage was measured directly with Jest.
 
 ---
 
@@ -15,16 +14,16 @@ not use a coverage reporter.
 
 | Suite | Command | Result |
 | --- | --- | --- |
-| Backend | `npm test` (in `backend/`) | **5 suites, 83 tests passed, 0 failed** |
-| Frontend | `npm test` (in `frontend/`) | **5 files, 45 tests passed, 0 failed** |
+| Backend | `npx jest --coverage --runInBand` (in `backend/`) | **5 suites, 84 tests passed, 0 failed** (91.57% statements) |
+| Frontend | `npm test` (in `frontend/`) | **5 files, 46 tests passed, 0 failed** |
 | Production build | `npm run build` (in `frontend/`) | **Success**, 130 modules transformed |
 | Live UI check | Event details page for `DIW-4353` | **Passed**, no console or network errors |
 | Home and category pages | `/` and `/categories/concert` | **Passed**, carousel, category images, no console errors |
 | Responsive layout | 320, 390, 640 and 768 px widths | **Passed**, no horizontal overflow; guest sign-in visible |
 | Live deployment | Vercel frontend, Render API, Atlas database | **Passed**, health, CORS, preflight and both demo logins verified |
 
-Backend suite time: **38.7 s**. Frontend suite time: **81.5 s** including the
-Vitest environment setup.
+Backend suite time: **81.9 s** (with coverage). Frontend suite time: **34.8 s**
+including Vitest environment setup.
 
 The backend tests run against a one-node in-memory MongoDB replica set created
 by `mongodb-memory-server`. A replica set is required because bookings and
@@ -38,31 +37,41 @@ Command:
 
 ```bash
 cd backend
-npm test
+npx jest --coverage --runInBand
 ```
 
 Output:
 
 ```
+PASS tests/events.test.js (29.106 s)
+PASS tests/bookings.test.js (32.688 s)
+PASS tests/auth.test.js (10.141 s)
+PASS tests/authorization.test.js (6.114 s)
+PASS tests/health.test.js
+
+All files | 91.57 % Stmts | 82.06 % Branch | 94.52 % Funcs | 91.71 % Lines
+
 Test Suites: 5 passed, 5 total
-Tests:       83 passed, 83 total
+Tests:       84 passed, 84 total
 Snapshots:   0 total
-Time:        38.656 s, estimated 84 s
+Time:        81.885 s
 Ran all test suites.
 ```
 
 Suites:
 
-| File | Area |
-| --- | --- |
-| `tests/auth.test.js` | Registration, login, validation, duplicate email, password handling |
-| `tests/authorization.test.js` | Missing/invalid tokens, admin-only routes, deleted users |
-| `tests/events.test.js` | Create/list/search/update/delete events, pagination, filters, unique codes, seat additions, protected deletion |
-| `tests/bookings.test.js` | Booking, ticket limits, past events, price snapshot, ownership, cancellation, double cancellation, concurrency |
-| `tests/health.test.js` | Health endpoint, JSON 404 shape, malformed JSON body |
+| File | Tests | Area |
+| --- | --- | --- |
+| `tests/auth.test.js` | 11 | Registration, login, validation, duplicate email, password handling |
+| `tests/authorization.test.js` | 9 | Missing/invalid tokens, admin-only routes, deleted users |
+| `tests/events.test.js` | 34 | Create/list/search/update/delete events, pagination, filters, date-only `endDate` inclusivity, unique codes, seat additions, protected deletion |
+| `tests/bookings.test.js` | 27 | Booking, ticket limits, past events, price snapshot, ownership, cancellation, double cancellation, concurrency |
+| `tests/health.test.js` | 3 | Health endpoint, JSON 404 shape, malformed JSON body |
 
-Regression tests added in the final pass:
+Regression tests added in the final passes:
 
+- Filtering with a date-only `endDate` (`YYYY-MM-DD`) includes events taking
+  place later that day rather than cutting off at midnight.
 - An event with a confirmed booking cannot be deleted (409), while an event
   without bookings can still be deleted.
 - The event code uniqueness guard still returns a clear 409.
@@ -85,12 +94,12 @@ Output:
 
 ```
 ✓ src/test/events.test.jsx (14 tests)
-✓ src/test/admin.test.jsx (8 tests)
+✓ src/test/admin.test.jsx (9 tests)
 ✓ src/test/auth.test.jsx (10 tests)
 ✓ src/test/bookings.test.jsx (7 tests)
 ✓ src/test/home.test.jsx (6 tests)
 Test Files  5 passed (5)
-     Tests  45 passed (45)
+     Tests  46 passed (46)
 ```
 
 Coverage by page:
@@ -102,11 +111,11 @@ Coverage by page:
 | Events | API list, loading, empty, error, search filters, pagination parameters, **enabled Book button**, **disabled Book button when sold out**, **disabled Book button when started** |
 | Event details | Quantity input, estimated total, invalid quantity blocking, successful booking and refresh, backend error, guest sign-in prompt, started event |
 | My bookings | Booking details, status, cancel flow, cancellation errors |
-| Admin | Create validation, create, backend error, edit, delete confirmation, add seats, invalid seat quantity |
+| Admin | Create validation, create, backend error, edit, delete confirmation, add seats, invalid seat quantity, modal error feedback on failed seat addition |
 | Authentication | Login validation, session storage, wrong credentials, registration validation, password rules, no role escalation |
 
-The three card-level Book button tests were added to close the assignment
-requirement that the button must be disabled for sold-out or started events.
+No frontend coverage percentage is claimed because a frontend coverage provider
+package is not installed.
 
 ---
 
@@ -123,10 +132,10 @@ Output:
 
 ```
 ✓ 130 modules transformed.
-dist/index.html                   1.01 kB │ gzip:   0.53 kB
-dist/assets/index-BWNmFq23.css   40.83 kB │ gzip:   7.62 kB
-dist/assets/index-BG08o31p.js   387.71 kB │ gzip: 120.77 kB
-✓ built in 16.67s
+dist/index.html                   1.01 kB │ gzip:   0.54 kB
+dist/assets/index-4aV6Qaqv.css   41.66 kB │ gzip:   7.75 kB
+dist/assets/index-BjBXPiAW.js   388.40 kB │ gzip: 121.02 kB
+✓ built in 7.68s
 ```
 
 ---
@@ -174,12 +183,12 @@ dist/assets/index-BG08o31p.js   387.71 kB │ gzip: 120.77 kB
 | --- | --- | --- |
 | Tests before implementation | Partly | Backend was built test-first; frontend tests were added after the UI |
 | Clean code and comments | Done | Layered backend, small components, shared utilities |
-| Git history with descriptive messages | Done | 30 commits; `main` pushed and in sync with `origin/main` |
-| AI co-author trailers | Done for AI-assisted commits | Verified with `git log`; early manual commits have none |
+| Git history with descriptive messages | Done | 35 commits on `main` (plus local uncommitted fixes ready for review) |
+| AI co-author trailers | Done for AI-assisted commits | Verified with `git log`; initial `e2047d6` has none |
 | README with setup and "My AI Usage" | Done | `README.md` |
 | Screenshots | Done | `screenshots/01`–`11`, covering desktop, mobile and tablet |
 | Test report | Done | This file |
-| Original AI session exports in `prompts/` | **Pending user action** | The folder is empty. Exports must be the real, unedited sessions; they cannot be generated by the project code. |
+| Original AI session exports in `prompts/` | **Partial — prompts saved** | `prompts/freebuff-prompts.txt` stores all 9 verbatim Freebuff prompts; add exported full chat logs (including AI replies) if available from your AI tools. |
 | Optional live deployment | Done | Frontend https://kata-tan.vercel.app · API https://event-management-6w72.onrender.com |
 
 ---
