@@ -2,6 +2,7 @@ import { useEffect, useState } from 'react';
 
 import Alert from '../components/Alert.jsx';
 import Button from '../components/Button.jsx';
+import CategoryNav from '../components/CategoryNav.jsx';
 import EmptyState from '../components/EmptyState.jsx';
 import EventCard from '../components/EventCard.jsx';
 import Field, { SelectField } from '../components/Field.jsx';
@@ -150,6 +151,11 @@ export default function Events() {
           </figcaption>
         </figure>
       </section>
+
+      <div className="flex flex-col gap-3 border-y border-line py-4 sm:flex-row sm:items-center sm:justify-between">
+        <p className="meta-label">Browse by category</p>
+        <CategoryNav active={applied.category} />
+      </div>
 
       <form onSubmit={handleSearch} className="card space-y-5 p-5 sm:p-6">
         <div className="flex flex-wrap items-baseline justify-between gap-2 border-b border-line pb-4">

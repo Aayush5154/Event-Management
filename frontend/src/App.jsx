@@ -1,11 +1,13 @@
-import { Navigate, Route, Routes } from 'react-router-dom';
+import { Route, Routes } from 'react-router-dom';
 
 import Layout from './components/Layout.jsx';
 import ProtectedRoute from './routes/ProtectedRoute.jsx';
 import AdminRoute from './routes/AdminRoute.jsx';
+import Home from './pages/Home.jsx';
 import Login from './pages/Login.jsx';
 import Register from './pages/Register.jsx';
 import Events from './pages/Events.jsx';
+import CategoryEvents from './pages/CategoryEvents.jsx';
 import EventDetails from './pages/EventDetails.jsx';
 import MyBookings from './pages/MyBookings.jsx';
 import AdminDashboard from './pages/AdminDashboard.jsx';
@@ -15,8 +17,9 @@ export default function App() {
   return (
     <Routes>
       <Route element={<Layout />}>
-        <Route path="/" element={<Navigate to="/events" replace />} />
+        <Route path="/" element={<Home />} />
         <Route path="/events" element={<Events />} />
+        <Route path="/categories/:category" element={<CategoryEvents />} />
         <Route path="/events/:id" element={<EventDetails />} />
         <Route path="/login" element={<Login />} />
         <Route path="/register" element={<Register />} />

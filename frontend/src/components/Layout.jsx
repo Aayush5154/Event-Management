@@ -1,6 +1,7 @@
 import { Link, Outlet } from 'react-router-dom';
 
 import Navbar from './Navbar.jsx';
+import { CATEGORIES, CATEGORY_META } from '../constants.js';
 
 export default function Layout() {
   return (
@@ -12,7 +13,7 @@ export default function Layout() {
       </main>
 
       <footer className="mt-8 border-t border-line bg-surface/50">
-        <div className="mx-auto grid max-w-6xl gap-8 px-4 py-10 sm:grid-cols-3 sm:px-6">
+        <div className="mx-auto grid max-w-6xl gap-8 px-4 py-10 sm:grid-cols-2 sm:px-6 lg:grid-cols-4">
           <div>
             <p className="font-display text-xl text-ink">EventHub</p>
             <p className="mt-2 max-w-xs text-sm leading-6 text-muted">
@@ -24,6 +25,11 @@ export default function Layout() {
           <div>
             <p className="meta-label">Navigate</p>
             <ul className="mt-3 space-y-2 text-sm text-ink-soft">
+              <li>
+                <Link to="/" className="hover:text-ink hover:underline">
+                  Home
+                </Link>
+              </li>
               <li>
                 <Link to="/events" className="hover:text-ink hover:underline">
                   Upcoming events
@@ -39,6 +45,19 @@ export default function Layout() {
                   Sign in
                 </Link>
               </li>
+            </ul>
+          </div>
+
+          <div>
+            <p className="meta-label">Categories</p>
+            <ul className="mt-3 space-y-2 text-sm text-ink-soft">
+              {CATEGORIES.map((category) => (
+                <li key={category}>
+                  <Link to={`/categories/${category}`} className="hover:text-ink hover:underline">
+                    {CATEGORY_META[category].label}
+                  </Link>
+                </li>
+              ))}
             </ul>
           </div>
 

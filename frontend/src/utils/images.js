@@ -9,6 +9,11 @@ const CATEGORY_IMAGES = {
 export const HERO_IMAGE = '/images/hero-hall.jpg';
 export const AUTH_IMAGE = '/images/auth.jpg';
 
+/** The lead photograph for a category, used by category banners and cards. */
+export function categoryImage(category) {
+  return CATEGORY_IMAGES[category]?.[0] || HERO_IMAGE;
+}
+
 /** A small stable string hash (djb2), so each event keeps the same photograph. */
 function hashKey(value) {
   let hash = 5381;

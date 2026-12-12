@@ -15,7 +15,7 @@ export default function Navbar() {
   return (
     <header className="sticky top-0 z-40 border-b border-line bg-paper/90 backdrop-blur">
       <nav className="mx-auto flex h-16 max-w-6xl items-center gap-6 px-4 sm:px-6">
-        <Link to="/events" className="flex items-center gap-3">
+        <Link to="/" className="flex items-center gap-3">
           <span
             aria-hidden="true"
             className="grid h-9 w-9 place-items-center rounded-md bg-ink font-display text-lg font-semibold text-paper"
@@ -33,6 +33,10 @@ export default function Navbar() {
         </Link>
 
         <div className="ml-4 hidden items-center gap-6 sm:flex">
+          <NavLink to="/" end className={linkClass}>
+            Home
+          </NavLink>
+
           <NavLink to="/events" className={linkClass}>
             Events
           </NavLink>
@@ -82,6 +86,9 @@ export default function Navbar() {
       </nav>
 
       <nav className="flex gap-6 border-t border-line px-4 sm:hidden">
+        <NavLink to="/" end className={linkClass}>
+          Home
+        </NavLink>
         <NavLink to="/events" className={linkClass}>
           Events
         </NavLink>
