@@ -20,6 +20,7 @@ Built as the Incubyte "Event Ticket Booking System" TDD kata.
 - [API documentation](#api-documentation)
 - [Business rules](#business-rules)
 - [Testing](#testing)
+- [Deployment](#deployment)
 - [Screenshots](#screenshots)
 - [Project structure](#project-structure)
 - [Security notes](#security-notes)
@@ -433,6 +434,87 @@ with 10 parallel bookings; two parallel cancellations).
 
 ---
 
+## Deployment
+
+The two applications deploy separately:
+
+| Part | Host | Why |
+| --- | --- | --- |
+| Frontend | **Vercel** | Static React build, served from the CDN |
+| Backend | **Render** | Long-running Express server with a persistent MongoDB connection |
+| Database | **MongoDB Atlas** | Managed replica set, required for transactions |
+
+The API is not deployed on Vercel. It is a long-running server with a persistent
+database connection and transactions, which does not fit a serverless function
+without a rewrite.
+
+### 1. Database: MongoDB Atlas
+
+Create a free cluster and copy the connection string. Transactions need a
+replica set, and Atlas provides one by default.
+
+- Create a database user with read/write access.
+- In **Network Access**, allow Render's outbound traffic. Free Render services do
+  not have fixed IPs, so a quick demo can use `0.0.0.0/0`; tighten it later.
+
+### 2. Backend: Render
+
+The repository contains `render.yaml`, so either:
+
+- Render Dashboard → **New** → **Blueprint**, select this repo, and apply it, or
+- create a **New Web Service** manually with:
+
+| Setting | Value |
+| --- | --- |
+| Root Directory | `backend` |
+| Runtime | Node |
+| Build Command | `npm install` |
+| Start Command | `npm start` |
+| Health Check Path | `/api/health` |
+
+Set these environment variables in the Render dashboard:
+
+| Variable | Value |
+| --- | --- |
+| `NODE_ENV` | `production` |
+| `MONGODB_URI` | your Atlas connection string |
+| `JWT_SECRET` | a long random string |
+| `JWT_EXPIRES_IN` | `1d` |
+| `CORS_ORIGIN` | your Vercel URL, for example `https://eventhub.vercel.app` |
+
+Render supplies `PORT`, which the app reads from the environment. The free plan
+sleeps after 15 minutes of inactivity, so the first request after a pause can
+take about a minute.
+
+### 3. Frontend: Vercel
+
+Import the repository and set:
+
+| Setting | Value |
+| --- | --- |
+| Root Directory | `frontend` |
+| Framework Preset | Vite |
+| Build Command | `npm run build` |
+| Output Directory | `dist` |
+| Environment variable | `VITE_API_URL=https://<your-service>.onrender.com` |
+
+`frontend/vercel.json` rewrites every path to `index.html`, so opening
+`/events/<id>` directly does not return a 404.
+
+### 4. After the first deploy
+
+1. Open `https://<your-service>.onrender.com/api/health` and check for
+   `{ "status": "ok" }`.
+2. Put the final Vercel domain in `CORS_ORIGIN` on Render, then redeploy the
+   backend. Add preview domains as extra comma-separated entries if needed.
+3. Vite inlines `VITE_API_URL` at build time. If the backend URL changes, update
+   the variable on Vercel and redeploy the frontend.
+4. The Atlas database starts empty. Create the admin with the script from
+   [Installation and setup](#installation-and-setup), run locally with
+   `MONGODB_URI` pointing at Atlas, or add events through the admin screen.
+
+---
+
 ## Screenshots
 
 All screenshots are from the running application with demo data on a local
@@ -500,10 +582,12 @@ The results are recorded in [TEST_REPORT.md](TEST_REPORT.md).
 ├── frontend/
 │   ├── src/
 │   ├── .env.example
+│   ├── vercel.json
 │   ├── vite.config.js
 │   └── package.json
 ├── screenshots/
 ├── prompts/
+├── render.yaml
 ├── README.md
 └── .gitignore
 ```

@@ -11,6 +11,9 @@ coverage/
 dist/
 build/
 
+# Deployment metadata
+.vercel/
+
 # Logs
 *.log
 npm-debug.log*
